@@ -68,7 +68,7 @@ def caption(canvas, x0, text, size=230):
     return y
 
 
-def scene(lang):
+def scene(lang, tiles=True):
     ms.CW = CW
     canvas = ground()
     shapes(canvas)
@@ -80,8 +80,9 @@ def scene(lang):
     ms.phone(canvas, shots["live"], W + W / 2, top + sh / 2, sw)
     ms.phone(canvas, shots["library"], 2 * W + W / 2, top + sh / 2, sw)
     # chord tiles on the seams, as on the app's track
-    ms.tile(canvas, "Am", W, 1300, 250, current=False)
-    ms.tile(canvas, "E", 2 * W, 1750, 250, current=False)
+    if tiles:
+        ms.tile(canvas, "Am", W, 1300, 250, current=False)
+        ms.tile(canvas, "E", 2 * W, 1750, 250, current=False)
     for i, (_, head) in enumerate(FRAMES[lang]):
         caption(canvas, i * W, head)
     return canvas.convert("RGB")
