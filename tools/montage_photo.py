@@ -64,7 +64,7 @@ def caption(canvas, x0, text, size, align="left", y=160):
         for (t, gold), w in zip(parts, widths):
             d.text((x, y), t, font=f, fill=GOLD if gold else CREAM, anchor="la")
             x += w
-        y += int(size * 1.05)
+        y += int(size * 1.0)
 
 
 def frames(photo, lang):
@@ -81,25 +81,32 @@ def frames(photo, lang):
 
 
 PANORAMA = {
-    "en": [("song", "Chords for\n**any song**"), ("live", "Play and\nsee the\n**chords**"), ("library", "YouTube,\nfiles or\n**your music**")],
-    "uk": [("song", "Акорди\n**будь-якої**\n**пісні**"), ("live", "Грай і бач\n**акорди**"), ("library", "З YouTube,\nфайлів\n**і музики**")],
+    "en": [("song", "**Chords** for\nany **song**"), ("library", "**YouTube**\nor your\n**music**"), ("live", "**Play** and\nsee the\n**chords**")],
+    "uk": [("song", "**Акорди**\nбудь-якої\n**пісні**"), ("library", "**YouTube**\nчи твоя\n**музика**"), ("live", "**Грай** і бач\n**акорди**")],
 }
+
+# Where each screen is cut by the frame's bottom edge, in shot pixels: at a
+# natural break, never through an element (user, 2026-12-02) — the song page
+# under its seek bar, the Live tab under its buttons, the library after its
+# third song.
+CUT = {"song": 2440, "library": 2300, "live": 2475}
+CAPTION_TOP, PHONE_TOP = 70, 880
 
 
 def panorama(photo, lang):
-    """The photo across all three frames (user, 2026-12-02: a phone split
-    between two frames is not wanted); each frame has its own whole phone,
-    straight and cut by the bottom edge, under a caption of one size."""
+    """The photo across all three frames; each frame has its own whole
+    phone, straight, cut at a natural break of its screen, under a caption
+    of one size set high (user, 2026-12-02: less room above the text, more
+    for the screen). All three screens start at the same height."""
     ms.CW = 3 * W
     canvas = graded(photo, 3 * W, H, H, 160, fade=1500, power=0.9)
-    sw = 960
-    sh = sw * H // W
     for i, (name, head) in enumerate(PANORAMA[lang]):
         shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
-        lines = head.count("\n") + 1
-        caption(canvas, i * W, head, 220, "center", y=150)
-        under = 150 + int(220 * 1.05) * lines
-        ms.phone(canvas, shot, i * W + W / 2, under + 90 + sh / 2, sw)
+        caption(canvas, i * W, head, 220, "center", y=CAPTION_TOP)
+        scale = (H - PHONE_TOP) / CUT[name]
+        sw = int(W * scale)
+        sh = int(H * scale)
+        ms.phone(canvas, shot, i * W + W / 2, PHONE_TOP + sh / 2, sw)
     c = canvas.convert("RGB")
     return [c.crop((i * W, 0, (i + 1) * W, H)) for i in range(3)]
 
@@ -111,7 +118,7 @@ def main(argv):
         out = OUT / lang
         out.mkdir(parents=True, exist_ok=True)
         fs = panorama(photo, lang)
-        for i, (f, name) in enumerate(zip(fs, ("song", "live", "library")), 1):
+        for i, (f, name) in enumerate(zip(fs, ("song", "library", "live")), 1):
             f.save(out / f"0{i}_{name}.png", optimize=True)
         prev = Image.new("RGB", (3 * W + 80, H), (255, 255, 255))
         for i, f in enumerate(fs):
