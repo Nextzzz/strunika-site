@@ -105,7 +105,8 @@ CUT_SCALE = 0.80                             # screen 80 % of the frame's width
 # A screen not in CUT is shown whole.
 CAPTION_GAP = 60                             # caption to the phone's top, every frame
 TILT = {"library": 6, "live": -6}            # frames 1 and 3: tilted and cut
-TILT_SCALE = 0.84                            # their screens 84 % of the frame width: turned, they still fit across
+TILT_SCALE = 0.90                            # their screens 90 % of the frame width: turned, they still fit across
+BEZEL = 10                                   # the black frame round the screen almost gone (user, 2026-12-02)
 
 
 def panorama(photo, lang):
@@ -114,6 +115,7 @@ def panorama(photo, lang):
     of one size set high (user, 2026-12-02: less room above the text, more
     for the screen). All three screens start at the same height."""
     ms.CW = 3 * W
+    ms.BEZEL = BEZEL                             # thin: the screen as big as the phone allows
     canvas = graded(photo, 3 * W, H, H, 160, fade=1500, power=0.9)
     for i, (name, head) in enumerate(PANORAMA[lang]):
         shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
@@ -130,16 +132,16 @@ def panorama(photo, lang):
         else:
             # Straight and whole: from under the caption to a small margin
             # above the frame's bottom edge.
-            scale = (H - BOTTOM_GAP - body_top) / (H + 2 * 42 / 0.77)
+            scale = (H - BOTTOM_GAP - body_top) / (H + 2 * ms.BEZEL / 0.77)
         sw = int(W * scale)
         sh = int(H * scale)
         # The phone's image as ms.phone builds it, turned: its height then
         # is what stands under body_top.
-        m = 42 / 0.77 * scale + 18 / 0.77 * scale + 4
+        m = max(4, int(ms.BEZEL * scale / 0.77)) + int(18 * scale / 0.77) + 4
         iw, ih = sw + 2 * m, sh + 2 * m
         a = math.radians(abs(angle))
         rot_h = iw * math.sin(a) + ih * math.cos(a)
-        cy = body_top - (m - 42 / 0.77 * scale) * math.cos(a) + rot_h / 2
+        cy = body_top - (m - max(4, int(ms.BEZEL * scale / 0.77))) * math.cos(a) + rot_h / 2
         ms.phone(canvas, shot, i * W + W / 2, cy, sw, angle=angle)
     c = canvas.convert("RGB")
     return [c.crop((i * W, 0, (i + 1) * W, H)) for i in range(3)]

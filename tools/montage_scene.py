@@ -18,6 +18,7 @@ from montage import font, _width, _parts, SRC, ROOT, W, H, TEXT, GOLD, BEZEL, RI
 
 OUT = ROOT / "shots" / "store-scene"
 CW = 3 * W                                   # the canvas: three frames
+BEZEL = 42                                   # the black frame round the screen, px at the 0.77 scale
 WAVE_Y = 2060                                # the wave's axis in frame 1
 ENTRY_X = 1560                               # where the wave goes into the second phone
 CREAM = (250, 234, 198)
@@ -190,7 +191,7 @@ def phone(canvas, shot, cx, cy, sw, angle=0.0):
     degrees (counter-clockwise), with its shadow."""
     scale = sw / W
     sh = int(H * scale)
-    bezel = int(42 * scale / 0.77)
+    bezel = max(4, int(BEZEL * scale / 0.77))
     out, inn = int(18 * scale / 0.77), int(11 * scale / 0.77)
     m = bezel + out + 4
     img = Image.new("RGBA", (sw + 2 * m, sh + 2 * m), (0, 0, 0, 0))
