@@ -50,7 +50,7 @@ def graded(photo, w, h, photo_h, x0, fade=900, power=1.6):
     return canvas.convert("RGBA")
 
 
-def caption(canvas, x0, text, size, align="left", y=160):
+def caption(canvas, x0, text, size, align="left", y=160, draw=True):
     d = ImageDraw.Draw(canvas)
     lines = text.split("\n")
     f = font("Vollkorn-Bold.ttf", size)
@@ -76,6 +76,8 @@ def caption(canvas, x0, text, size, align="left", y=160):
             sd.text((x, y + 8), t, font=f, fill=(8, 4, 0, 220), anchor="la")
             x += w
         y += int(size * 0.98)
+    if not draw:
+        return bottom                                    # measured only
     canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(12)))
     d = ImageDraw.Draw(canvas)
     for x, yy, t, gold in placed:
@@ -128,8 +130,10 @@ def panorama(photo, lang):
     canvas = graded(photo, 3 * W, H, H, 160, fade=1500, power=0.9)
     for i, (name, head) in enumerate(PANORAMA[lang]):
         shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
-        baseline = caption(canvas, i * W, head, 220, "center", y=CAPTION_TOP)
-        lines = head.count("\n") + 1
+        # Measured first: the phone stands under where the caption would be
+        # at CAPTION_TOP; the caption is then drawn centred in the room above
+        # the phone (see below).
+        baseline = caption(canvas, i * W, head, 220, "center", y=CAPTION_TOP, draw=False)
         # The phone's highest point stands the same distance under the
         # caption on every frame (user, 2026-12-02).
         body_top = baseline + CAPTION_GAP
@@ -152,6 +156,13 @@ def panorama(photo, lang):
         rot_h = iw * math.sin(a) + ih * math.cos(a)
         cy = body_top - (m - max(4, int(ms.BEZEL * scale / 0.77))) * math.cos(a) + rot_h / 2
         ms.phone(canvas, shot, i * W + W / 2, cy, sw, angle=angle)
+        # The caption centred between the frame's top edge and the phone
+        # (user, 2026-12-02), the phone taken at the middle of the frame: a
+        # tilted phone's top edge is lower there than at its highest corner.
+        bezel_px = max(4, int(ms.BEZEL * scale / 0.77))
+        phone_top_mid = body_top + (sw / 2 + bezel_px) * math.sin(a)
+        block = baseline - CAPTION_TOP                     # ink top to the last baseline
+        caption(canvas, i * W, head, 220, "center", y=(phone_top_mid - block) / 2)
     c = canvas.convert("RGB")
     return [c.crop((i * W, 0, (i + 1) * W, H)) for i in range(3)]
 
