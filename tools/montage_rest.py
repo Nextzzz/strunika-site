@@ -55,40 +55,11 @@ FRAMES = {
 
 def ground(n):
     t = THEME
-    if t is THEMES["dark"]:
-        # The warm fade of the old frames (montage.ground: dark under the
-        # caption, a copper ember and a dusty rose-brown through the middle,
-        # gold at the bottom; user, 2026-12-02), its colour spots laid once
-        # per frame and blurred over the whole strip, so no seam shows.
-        def c(rgb): return tuple(int(v * 0.84) for v in rgb)
-        spots = [
-            (0.50, 0.00, 0.95, 0.20, c((40, 24, 18))),
-            (0.95, 0.42, 0.55, 0.26, c((150, 72, 38))),
-            (0.00, 0.55, 0.50, 0.30, c((104, 50, 44))),
-            (0.70, 1.00, 0.80, 0.30, c((188, 138, 52))),
-            (0.05, 1.02, 0.45, 0.22, c((120, 62, 34))),
-        ]
-        sw, sh = 135, 240
-        small = Image.new("RGB", (sw * n, sh), c((50, 30, 22)))
-        gd = ImageDraw.Draw(small)
-        for k in range(n):
-            for (cx, cy, rx, ry, col) in spots:
-                gd.ellipse([(k + cx - rx) * sw, (cy - ry) * sh, (k + cx + rx) * sw, (cy + ry) * sh], fill=col)
-        img = small.filter(ImageFilter.GaussianBlur(24)).resize((n * W, H), Image.BICUBIC).convert("RGBA")
-        # the circles a shade darker than whatever is under them
-        layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        _circles(ImageDraw.Draw(layer), n, (12, 6, 2, 95))
-        img.alpha_composite(layer)
-        return img
     img = Image.new("RGB", (n * W, H), t["bottom"])
     top = Image.new("RGB", (n * W, H), t["top"])
     mask = Image.linear_gradient("L").resize((n * W, H)).point(lambda v: 255 - v)
     img = Image.composite(top, img, mask).convert("RGBA")
-    _circles(ImageDraw.Draw(img), n, t["shape"])
-    return img
-
-
-def _circles(d, n, fill):
+    d = ImageDraw.Draw(img)
     # A wave of circles: on every seam one, in the middle and low in turn,
     # big and smaller in turn, and a small one in the far top corners. Half
     # of each seam's circle is in either frame; none reaches the caption.
@@ -101,8 +72,9 @@ def _circles(d, n, fill):
             r, y = 560, 1450
         else:
             r, y = 430, 2520
-            d.ellipse([x - 190, -150, x + 190, 230], fill=fill)
-        d.ellipse([x - r, y - r, x + r, y + r], fill=fill)
+            d.ellipse([x - 190, -150, x + 190, 230], fill=t["shape"])
+        d.ellipse([x - r, y - r, x + r, y + r], fill=t["shape"])
+    return img
 
 
 def place(canvas, x0, shot, head, angle):
