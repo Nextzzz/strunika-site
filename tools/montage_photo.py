@@ -126,7 +126,7 @@ TILT = {"library": 6, "live": -6}            # frames 1 and 3: tilted and cut
 TILT_SCALE = 0.90                            # their screens 90 % of the frame width: turned, they still fit across
 BEZEL = 10                                   # the black frame round the screen almost gone (user, 2026-12-02)
 SPILL = 600                                  # canvas past frame 3, for the phone that reaches into frame 4
-SHIFT = {"live": 110}                       # the Live phone moved right, over the seam into frame 4
+SHIFT = {"live": 0}                         # the Live phone moved right, over the seam into frame 4
 LAST_SPILL = None
 
 
