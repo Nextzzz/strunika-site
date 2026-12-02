@@ -91,6 +91,8 @@ PANORAMA = {
 # third song.
 CUT = {"song": 2440, "library": 2300, "live": 2475}
 CAPTION_TOP, PHONE_TOP = 70, 880
+BOTTOM_GAP = 70                              # under a phone shown whole
+# A screen not in CUT is shown whole.
 
 
 def panorama(photo, lang):
@@ -103,7 +105,13 @@ def panorama(photo, lang):
     for i, (name, head) in enumerate(PANORAMA[lang]):
         shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
         caption(canvas, i * W, head, 220, "center", y=CAPTION_TOP)
-        scale = (H - PHONE_TOP) / CUT[name]
+        cut = CUT.get(name)
+        if cut:
+            scale = (H - PHONE_TOP) / cut
+        else:
+            # Not cut: the whole phone, its body a small margin above the
+            # frame's bottom edge (user, 2026-12-02).
+            scale = (H - PHONE_TOP - BOTTOM_GAP) / (H + 2 * 55)
         sw = int(W * scale)
         sh = int(H * scale)
         ms.phone(canvas, shot, i * W + W / 2, PHONE_TOP + sh / 2, sw)
