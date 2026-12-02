@@ -101,6 +101,7 @@ PANORAMA = {
 CUT = {"library": 2300, "live": 2475}         # the song page (frame 2) is shown whole
 CAPTION_TOP, PHONE_TOP = 70, 880
 BOTTOM_GAP = 70                              # under a phone shown whole
+CUT_SCALE = 0.80                             # screen 80 % of the frame's width
 # A screen not in CUT is shown whole.
 
 
@@ -116,9 +117,12 @@ def panorama(photo, lang):
         caption(canvas, i * W, head, 220, "center", y=CAPTION_TOP)
         cut = CUT.get(name)
         if cut:
-            scale = (H - PHONE_TOP) / cut
+            # One scale for every cut phone (user, 2026-12-02: the phones
+            # were of different sizes); the cut lands on its break by moving
+            # the phone up or down instead.
+            scale = CUT_SCALE
             sh = int(H * scale)
-            cy = PHONE_TOP + sh / 2
+            cy = H - cut * scale + sh / 2
         else:
             # Not cut (user, 2026-12-02: every second frame, its caption on
             # two lines): the whole phone, from just under the caption to a
