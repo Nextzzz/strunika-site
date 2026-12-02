@@ -215,6 +215,10 @@ def phone(canvas, shot, cx, cy, sw, angle=0.0):
     a = img.getchannel("A").point(lambda v: 200 if v > 0 else 0)
     shadow.paste((12, 6, 0, 255), (x + 10, y + 60), a)
     canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(56)))
+    # and a small close one along the body's edge (user, 2026-12-02)
+    edge = Image.new("RGBA", (CW, H), (0, 0, 0, 0))
+    edge.paste((6, 3, 0, 255), (x + 4, y + 14), img.getchannel("A").point(lambda v: 230 if v > 0 else 0))
+    canvas.alpha_composite(edge.filter(ImageFilter.GaussianBlur(14)))
     canvas.alpha_composite(img, (max(0, x), max(0, y)), (max(0, -x), max(0, -y)))
 
 

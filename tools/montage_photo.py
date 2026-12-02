@@ -10,7 +10,7 @@ commercial use, no attribution required), kept out of the repository.
 Writes shots/store-photo/<lang>/0{1,2,3}_*.png and _preview.png.
 """
 import sys, pathlib
-from PIL import Image, ImageDraw, ImageOps, ImageEnhance
+from PIL import Image, ImageDraw, ImageOps, ImageEnhance, ImageFilter
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import montage_scene as ms
@@ -57,14 +57,23 @@ def caption(canvas, x0, text, size, align="left", y=160):
     widest = max(_width(d, l, f) for l in lines)
     if widest > W - 100:                                 # one size in both languages: never shrunk
         raise ValueError(f"caption too wide ({widest:.0f} px): {text!r}")
+    # A small soft shadow under the letters (user, 2026-12-02), drawn first.
+    shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shadow)
+    placed = []
     for line in lines:
         parts = _parts(line)
         widths = [d.textlength(t, font=f) for t, _ in parts]
         x = x0 + 90 if align == "left" else x0 + W / 2 - sum(widths) / 2
         for (t, gold), w in zip(parts, widths):
-            d.text((x, y), t, font=f, fill=GOLD if gold else CREAM, anchor="la")
+            placed.append((x, y, t, gold))
+            sd.text((x, y + 8), t, font=f, fill=(8, 4, 0, 220), anchor="la")
             x += w
         y += int(size * 1.0)
+    canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(12)))
+    d = ImageDraw.Draw(canvas)
+    for x, yy, t, gold in placed:
+        d.text((x, yy), t, font=f, fill=GOLD if gold else CREAM, anchor="la")
 
 
 def frames(photo, lang):
@@ -89,7 +98,7 @@ PANORAMA = {
 # natural break, never through an element (user, 2026-12-02) — the song page
 # under its seek bar, the Live tab under its buttons, the library after its
 # third song.
-CUT = {"song": 2440, "library": 2300, "live": 2475}
+CUT = {"library": 2300, "live": 2475}         # the song page (frame 2) is shown whole
 CAPTION_TOP, PHONE_TOP = 70, 880
 BOTTOM_GAP = 70                              # under a phone shown whole
 # A screen not in CUT is shown whole.
@@ -108,13 +117,20 @@ def panorama(photo, lang):
         cut = CUT.get(name)
         if cut:
             scale = (H - PHONE_TOP) / cut
+            sh = int(H * scale)
+            cy = PHONE_TOP + sh / 2
         else:
-            # Not cut: the whole phone, its body a small margin above the
-            # frame's bottom edge (user, 2026-12-02).
-            scale = (H - PHONE_TOP - BOTTOM_GAP) / (H + 2 * 55)
+            # Not cut (user, 2026-12-02: every second frame, its caption on
+            # two lines): the whole phone, from just under the caption to a
+            # small margin above the frame's bottom edge. The body is the
+            # screen plus a bezel of 42/0.77 of the scale on each side.
+            lines = head.count("\n") + 1
+            body_top = CAPTION_TOP + 220 * lines + 70
+            scale = (H - BOTTOM_GAP - body_top) / (H + 2 * 42 / 0.77)
+            sh = int(H * scale)
+            cy = body_top + 42 / 0.77 * scale + sh / 2
         sw = int(W * scale)
-        sh = int(H * scale)
-        ms.phone(canvas, shot, i * W + W / 2, PHONE_TOP + sh / 2, sw)
+        ms.phone(canvas, shot, i * W + W / 2, cy, sw)
     c = canvas.convert("RGB")
     return [c.crop((i * W, 0, (i + 1) * W, H)) for i in range(3)]
 
