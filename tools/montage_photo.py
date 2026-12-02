@@ -9,7 +9,7 @@ Photo used for the trial: Pexels 19840458 (Pexels licence: free for
 commercial use, no attribution required), kept out of the repository.
 Writes shots/store-photo/<lang>/0{1,2,3}_*.png and _preview.png.
 """
-import sys, pathlib
+import sys, math, pathlib
 from PIL import Image, ImageDraw, ImageOps, ImageEnhance, ImageFilter
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -103,6 +103,9 @@ CAPTION_TOP, PHONE_TOP = 70, 880
 BOTTOM_GAP = 70                              # under a phone shown whole
 CUT_SCALE = 0.80                             # screen 80 % of the frame's width
 # A screen not in CUT is shown whole.
+CAPTION_GAP = 60                             # caption to the phone's top, every frame
+TILT = {"library": 6, "live": -6}            # frames 1 and 3: tilted and cut
+TILT_SCALE = 0.84                            # their screens 84 % of the frame width: turned, they still fit across
 
 
 def panorama(photo, lang):
@@ -115,26 +118,29 @@ def panorama(photo, lang):
     for i, (name, head) in enumerate(PANORAMA[lang]):
         shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
         caption(canvas, i * W, head, 220, "center", y=CAPTION_TOP)
-        cut = CUT.get(name)
-        if cut:
-            # One scale for every cut phone (user, 2026-12-02: the phones
-            # were of different sizes); the cut lands on its break by moving
-            # the phone up or down instead.
-            scale = CUT_SCALE
-            sh = int(H * scale)
-            cy = H - cut * scale + sh / 2
+        lines = head.count("\n") + 1
+        # The phone's highest point stands the same distance under the
+        # caption on every frame (user, 2026-12-02).
+        body_top = CAPTION_TOP + 220 * lines + CAPTION_GAP
+        angle = TILT.get(name, 0)
+        if angle:
+            # Tilted and cut by the frame's bottom edge (user, 2026-12-02),
+            # so the screen can be shown bigger.
+            scale = TILT_SCALE
         else:
-            # Not cut (user, 2026-12-02: every second frame, its caption on
-            # two lines): the whole phone, from just under the caption to a
-            # small margin above the frame's bottom edge. The body is the
-            # screen plus a bezel of 42/0.77 of the scale on each side.
-            lines = head.count("\n") + 1
-            body_top = CAPTION_TOP + 220 * lines + 70
+            # Straight and whole: from under the caption to a small margin
+            # above the frame's bottom edge.
             scale = (H - BOTTOM_GAP - body_top) / (H + 2 * 42 / 0.77)
-            sh = int(H * scale)
-            cy = body_top + 42 / 0.77 * scale + sh / 2
         sw = int(W * scale)
-        ms.phone(canvas, shot, i * W + W / 2, cy, sw)
+        sh = int(H * scale)
+        # The phone's image as ms.phone builds it, turned: its height then
+        # is what stands under body_top.
+        m = 42 / 0.77 * scale + 18 / 0.77 * scale + 4
+        iw, ih = sw + 2 * m, sh + 2 * m
+        a = math.radians(abs(angle))
+        rot_h = iw * math.sin(a) + ih * math.cos(a)
+        cy = body_top - (m - 42 / 0.77 * scale) * math.cos(a) + rot_h / 2
+        ms.phone(canvas, shot, i * W + W / 2, cy, sw, angle=angle)
     c = canvas.convert("RGB")
     return [c.crop((i * W, 0, (i + 1) * W, H)) for i in range(3)]
 
