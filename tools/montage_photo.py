@@ -130,6 +130,36 @@ SHIFT = {"live": 0}                         # the Live phone moved right, over t
 LAST_SPILL = None
 
 
+def paused(shot):
+    """The song page as it stands paused (user, 2026-12-02, after Chordify's
+    frames): the YouTube embed shows its own red play button over the video,
+    as it does on the phone when paused, and our big button shows play
+    instead of pause. Coordinates measured on shots/appstore/*/song.png."""
+    shot = shot.copy()
+    d = ImageDraw.Draw(shot)
+    # Our button: the pause bars painted over with the button's fill, then
+    # the app's play glyph (Icons.cs "play": M8 5v14l11-7z, size 34 against
+    # the pause's 32, both in a 24 box centred on the button).
+    cx, cy, unit = 644.5, 2570, 4.07 * 34 / 32
+    d.ellipse([cx - 80, cy - 80, cx + 80, cy + 80], fill=(217, 172, 76))
+    big = Image.new("RGBA", (W * 4, 400 * 4), (0, 0, 0, 0))   # supersampled
+    pts = [((cx + (x - 12) * unit) * 4, (200 + (y - 12) * unit) * 4) for x, y in ((8, 5), (8, 19), (19, 12))]
+    ImageDraw.Draw(big).polygon(pts, fill=(22, 17, 11, 255))
+    big = big.resize((W, 400), Image.LANCZOS)
+    shot.paste(big, (0, int(cy - 200)), big)
+    # YouTube's paused button: 68 x 48 CSS px at 3x, centred on the video.
+    vx, vy, k = 647, 817, 3
+    bw, bh = 68 * k, 48 * k
+    s = 4
+    btn = Image.new("RGBA", (bw * s, bh * s), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(btn)
+    bd.rounded_rectangle([0, 0, bw * s - 1, bh * s - 1], radius=int(13 * k * s), fill=(255, 0, 0, 255))
+    bd.polygon([(27 * k * s, 14 * k * s), (27 * k * s, 34 * k * s), (45 * k * s, 24 * k * s)], fill=(255, 255, 255, 255))
+    btn = btn.resize((bw, bh), Image.LANCZOS)
+    shot.paste(btn, (int(vx - bw / 2), int(vy - bh / 2)), btn)
+    return shot
+
+
 def panorama(photo, lang):
     """The photo across all three frames; each frame has its own whole
     phone, straight, cut at a natural break of its screen, under a caption
@@ -143,6 +173,8 @@ def panorama(photo, lang):
     global LAST_SPILL
     for i, (name, head) in enumerate(PANORAMA[lang]):
         shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
+        if name == "song":
+            shot = paused(shot)
         # Measured first: the phone stands under where the caption would be
         # at CAPTION_TOP; the caption is then drawn centred in the room above
         # the phone (see below).
