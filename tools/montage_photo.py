@@ -97,10 +97,10 @@ def frames(photo, lang):
 
 
 PANORAMA = {
-    "en": [("library", "**YouTube**\nor your\n**music**"), ("song", "**Chords** for\nany **song**"), ("live", "**Play** and\nsee the\n**chords**")],
+    "en": [("library", "**YouTube**\nor your\n**music**"), ("song", "**Chords** for\nany **song**"), ("live", "**Play** & see\nthe **chords**")],
     # As many lines as the English (user, 2026-12-02): "Акорди будь-якої
     # пісні" does not go into two at this size, hence "Акорди до пісень".
-    "uk": [("library", "**YouTube**\nчи твоя\n**музика**"), ("song", "**Акорди** до\n**пісень**"), ("live", "**Грай**\nі бач\n**акорди**")],
+    "uk": [("library", "**YouTube**\nчи твоя\n**музика**"), ("song", "**Акорди** до\n**пісень**"), ("live", "**Грай** і бач\n**акорди**")],
 }
 
 # Where each screen is cut by the frame's bottom edge, in shot pixels: at a
