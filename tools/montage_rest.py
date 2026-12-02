@@ -28,7 +28,7 @@ THEMES = {
     "dark": dict(top=(40, 28, 19), bottom=(24, 17, 12), shape=(92, 66, 32),
                  ink=(250, 234, 198), accent=(255, 204, 104), shade=(0, 0, 0, 200)),
 }
-THEME = THEMES["gold"]
+THEME = THEMES["dark"]                       # the user's choice, 2026-12-02
 REST_TILT_SCALE, REST_WHOLE_SCALE = 0.90, 1.0      # as frames 1-3 (user, 2026-12-02: their phones, Chordify only for the ground)
 
 FRAMES = {
@@ -92,7 +92,7 @@ def place(canvas, x0, shot, head, angle):
     cy = body_top - (m - bezel_px) * math.cos(a) + rot_h / 2
     ms.phone(canvas, shot, x0 + W / 2, cy, sw, angle=angle)
     phone_top_mid = body_top + (sw / 2 + bezel_px) * math.sin(a)
-    block = baseline - mp.CAPTION_TOP
+    block = mp.INK_BOTTOM - mp.CAPTION_TOP           # ink top to the lowest tail
     mp.caption(canvas, x0, head, 220, "center", y=(phone_top_mid - block) / 2,
                ink=THEME["ink"], accent=THEME["accent"], shade=THEME["shade"])
 
@@ -114,14 +114,14 @@ def frames(lang):
 
 def main(argv):
     global THEME
-    theme = "gold"
-    if "--dark" in argv:
-        theme = "dark"
-        argv = [a for a in argv if a != "--dark"]
+    theme = "dark"
+    if "--gold" in argv:
+        theme = "gold"
+        argv = [a for a in argv if a != "--gold"]
     THEME = THEMES[theme]
     for lang in FRAMES:
         if argv and argv[0] != lang: continue
-        out = OUT / lang if theme == "gold" else ROOT / "shots" / "store-dark" / lang
+        out = OUT / lang if theme == "dark" else ROOT / "shots" / "store-gold-rest" / lang
         out.mkdir(parents=True, exist_ok=True)
         fs = frames(lang)
         for i, (name, f) in enumerate(fs, 4):

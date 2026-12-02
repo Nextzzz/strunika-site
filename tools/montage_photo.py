@@ -68,8 +68,13 @@ def caption(canvas, x0, text, size, align="left", y=160, draw=True, ink=None, ac
     sd = ImageDraw.Draw(shadow)
     placed = []
     bottom = 0
+    global INK_BOTTOM
     for line in lines:
         bottom = y + f.getmetrics()[0]                 # the baseline: descenders do not move the phone
+        # The lowest ink of the line, tails of у, р, g, y included: the
+        # caption is centred on its ink, top to bottom (user, 2026-12-02: a
+        # tail nearly touched the phone while the room above was large).
+        INK_BOTTOM = y + max(f.getbbox(t, anchor="la")[3] for t, _ in _parts(line) if t.strip())
         parts = _parts(line)
         widths = [d.textlength(t, font=f) for t, _ in parts]
         x = x0 + 90 if align == "left" else x0 + W / 2 - sum(widths) / 2
@@ -163,7 +168,7 @@ def panorama(photo, lang):
         # tilted phone's top edge is lower there than at its highest corner.
         bezel_px = max(4, int(ms.BEZEL * scale / 0.77))
         phone_top_mid = body_top + (sw / 2 + bezel_px) * math.sin(a)
-        block = baseline - CAPTION_TOP                     # ink top to the last baseline
+        block = INK_BOTTOM - CAPTION_TOP                   # ink top to the lowest tail
         caption(canvas, i * W, head, 220, "center", y=(phone_top_mid - block) / 2)
     c = canvas.convert("RGB")
     return [c.crop((i * W, 0, (i + 1) * W, H)) for i in range(3)]
