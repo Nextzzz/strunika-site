@@ -91,7 +91,9 @@ def frames(photo, lang):
 
 PANORAMA = {
     "en": [("library", "**YouTube**\nor your\n**music**"), ("song", "**Chords** for\nany **song**"), ("live", "**Play** and\nsee the\n**chords**")],
-    "uk": [("library", "**YouTube**\nчи твоя\n**музика**"), ("song", "**Акорди**\nбудь-якої\n**пісні**"), ("live", "**Грай** і бач\n**акорди**")],
+    # As many lines as the English (user, 2026-12-02): "Акорди будь-якої
+    # пісні" does not go into two at this size, hence "Акорди до пісень".
+    "uk": [("library", "**YouTube**\nчи твоя\n**музика**"), ("song", "**Акорди** до\n**пісень**"), ("live", "**Грай**\nі бач\n**акорди**")],
 }
 
 # Where each screen is cut by the frame's bottom edge, in shot pixels: at a
@@ -99,11 +101,11 @@ PANORAMA = {
 # under its seek bar, the Live tab under its buttons, the library after its
 # third song.
 CUT = {"library": 2300, "live": 2475}         # the song page (frame 2) is shown whole
-CAPTION_TOP, PHONE_TOP = 70, 880
-BOTTOM_GAP = 70                              # under a phone shown whole
+CAPTION_TOP, PHONE_TOP = 30, 880            # less room above the captions (user, 2026-12-02)
+BOTTOM_GAP = 45                              # under a phone shown whole
 CUT_SCALE = 0.80                             # screen 80 % of the frame's width
 # A screen not in CUT is shown whole.
-CAPTION_GAP = 60                             # caption to the phone's top, every frame
+CAPTION_GAP = 50                             # caption to the phone's top, every frame
 TILT = {"library": 6, "live": -6}            # frames 1 and 3: tilted and cut
 TILT_SCALE = 0.90                            # their screens 90 % of the frame width: turned, they still fit across
 BEZEL = 10                                   # the black frame round the screen almost gone (user, 2026-12-02)
