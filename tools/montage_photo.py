@@ -81,8 +81,8 @@ def frames(photo, lang):
 
 
 PANORAMA = {
-    "en": [("song", "**Chords** for\nany **song**"), ("library", "**YouTube**\nor your\n**music**"), ("live", "**Play** and\nsee the\n**chords**")],
-    "uk": [("song", "**Акорди**\nбудь-якої\n**пісні**"), ("library", "**YouTube**\nчи твоя\n**музика**"), ("live", "**Грай** і бач\n**акорди**")],
+    "en": [("library", "**YouTube**\nor your\n**music**"), ("song", "**Chords** for\nany **song**"), ("live", "**Play** and\nsee the\n**chords**")],
+    "uk": [("library", "**YouTube**\nчи твоя\n**музика**"), ("song", "**Акорди**\nбудь-якої\n**пісні**"), ("live", "**Грай** і бач\n**акорди**")],
 }
 
 # Where each screen is cut by the frame's bottom edge, in shot pixels: at a
@@ -126,7 +126,7 @@ def main(argv):
         out = OUT / lang
         out.mkdir(parents=True, exist_ok=True)
         fs = panorama(photo, lang)
-        for i, (f, name) in enumerate(zip(fs, ("song", "library", "live")), 1):
+        for i, (f, name) in enumerate(zip(fs, ("library", "song", "live")), 1):
             f.save(out / f"0{i}_{name}.png", optimize=True)
         prev = Image.new("RGB", (3 * W + 80, H), (255, 255, 255))
         for i, f in enumerate(fs):
