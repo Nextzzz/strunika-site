@@ -23,18 +23,18 @@ OUT = ROOT / "shots" / "store-photo"
 # plain muted circles running as a wave across the seams, never under the
 # caption, so the text stands on a plain ground).
 THEMES = {
-    "gold": dict(top=(234, 194, 106), bottom=(214, 168, 76), shape=(196, 146, 58),
+    "gold": dict(top=(234, 194, 106), bottom=(214, 168, 76), shape=(188, 138, 50),
                  ink=(22, 17, 11), accent=(122, 63, 20), shade=(90, 60, 20, 80)),
     "dark": dict(top=(40, 28, 19), bottom=(24, 17, 12), shape=(92, 66, 32),
                  ink=(250, 234, 198), accent=(255, 204, 104), shade=(0, 0, 0, 200)),
 }
 THEME = THEMES["gold"]
-REST_TILT_SCALE, REST_WHOLE_SCALE = 0.76, 0.70
+REST_TILT_SCALE, REST_WHOLE_SCALE = 0.90, 1.0      # as frames 1-3 (user, 2026-12-02: their phones, Chordify only for the ground)
 
 FRAMES = {
     "en": [
         ("sheet", "**Key**, capo,\n**speed**"),
-        ("editor", "**Fix** any\n**chord**"),
+        ("editor", "**Edit** your\n**songs**"),
         ("squares", "**Bars** and\n**beats**"),
         ("pdf_bars", "**PDF** in\none tap"),
         ("setlists", "Your\n**setlists**"),
@@ -43,7 +43,7 @@ FRAMES = {
     ],
     "uk": [
         ("sheet", "**Тон**, капо,\n**темп**"),
-        ("editor", "**Виправ**\n**акорд**"),
+        ("editor", "**Редагуй**\n**пісні**"),
         ("squares", "**Такти**\nі **долі**"),
         ("pdf_bars", "**PDF** одним\nдотиком"),
         ("setlists", "Твої\n**сетлісти**"),
@@ -63,15 +63,17 @@ def ground(n):
     # A wave of circles: on every seam one, in the middle and low in turn,
     # big and smaller in turn, and a small one in the far top corners. Half
     # of each seam's circle is in either frame; none reaches the caption.
+    # With phones as big as frames 1-3's, the circles must be big too to show
+    # past them: on every seam one, high-middle and low in turn, and a small
+    # one in the top corners of every other seam, beside the caption.
     for k in range(n + 1):
         x = k * W
         if k % 2:
-            r, y = 400, 1350
+            r, y = 560, 1450
         else:
-            r, y = 300, 2380
+            r, y = 430, 2520
+            d.ellipse([x - 190, -150, x + 190, 230], fill=t["shape"])
         d.ellipse([x - r, y - r, x + r, y + r], fill=t["shape"])
-        if k % 3 == 1:
-            d.ellipse([x - 150, -70, x + 150, 230], fill=t["shape"])
     return img
 
 
