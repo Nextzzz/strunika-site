@@ -50,7 +50,9 @@ def graded(photo, w, h, photo_h, x0, fade=900, power=1.6):
     return canvas.convert("RGBA")
 
 
-def caption(canvas, x0, text, size, align="left", y=160, draw=True):
+def caption(canvas, x0, text, size, align="left", y=160, draw=True, ink=None, accent=None, shade=(8, 4, 0, 220)):
+    ink = ink or CREAM
+    accent = accent or GOLD
     d = ImageDraw.Draw(canvas)
     lines = text.split("\n")
     f = font("Vollkorn-Bold.ttf", size)
@@ -73,7 +75,7 @@ def caption(canvas, x0, text, size, align="left", y=160, draw=True):
         x = x0 + 90 if align == "left" else x0 + W / 2 - sum(widths) / 2
         for (t, gold), w in zip(parts, widths):
             placed.append((x, y, t, gold))
-            sd.text((x, y + 8), t, font=f, fill=(8, 4, 0, 220), anchor="la")
+            sd.text((x, y + 8), t, font=f, fill=shade, anchor="la")
             x += w
         y += int(size * 0.98)
     if not draw:
@@ -81,7 +83,7 @@ def caption(canvas, x0, text, size, align="left", y=160, draw=True):
     canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(12)))
     d = ImageDraw.Draw(canvas)
     for x, yy, t, gold in placed:
-        d.text((x, yy), t, font=f, fill=GOLD if gold else CREAM, anchor="la")
+        d.text((x, yy), t, font=f, fill=accent if gold else ink, anchor="la")
     return bottom                                        # the last line's baseline
 
 
