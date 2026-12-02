@@ -23,9 +23,13 @@ GOLD_DARK = (196, 150, 58)        # the shapes: a step darker than the ground
 INK = (22, 17, 11)                # #16110B
 ACCENT = (122, 63, 20)            # deep copper: reads on gold
 
+# One size for every caption in both languages (user, 2026-12-02: the
+# Ukrainian ones the same size as the English); lines are broken so that the
+# widest fits at that size.
+CAPTION_SIZE = 220
 FRAMES = {
-    "en": [("song", "Chords for\n**any song**"), ("live", "Play it —\n**see the chord**"), ("library", "YouTube, files\n**or your music**")],
-    "uk": [("song", "Акорди\n**будь-якої пісні**"), ("live", "Зіграй —\n**побачиш акорд**"), ("library", "YouTube, файли\n**чи твоя музика**")],
+    "en": [("song", "Chords for\n**any song**"), ("live", "Play and\nsee the\n**chords**"), ("library", "YouTube,\nfiles or\n**your music**")],
+    "uk": [("song", "Акорди\n**будь-якої**\n**пісні**"), ("live", "Грай і бач\n**акорди**"), ("library", "З YouTube,\nфайлів\n**і музики**")],
 }
 
 
@@ -49,14 +53,16 @@ def shapes(canvas):
         x += 110
 
 
-def caption(canvas, x0, text, size=230):
+def caption(canvas, x0, text, size=CAPTION_SIZE):
+    """Centred; returns the y under the last line. Never shrunk: a line too
+    wide for the frame is an error to fix in FRAMES."""
     d = ImageDraw.Draw(canvas)
     lines = text.split("\n")
     f = font("Vollkorn-Bold.ttf", size)
-    while max(_width(d, l, f) for l in lines) > W - 120:
-        size -= 4
-        f = font("Vollkorn-Bold.ttf", size)
-    y = 150
+    widest = max(_width(d, l, f) for l in lines)
+    if widest > W - 100:
+        raise ValueError(f"caption too wide ({widest:.0f} px): {text!r}")
+    y = 140
     for line in lines:
         parts = _parts(line)
         widths = [d.textlength(t, font=f) for t, _ in parts]
@@ -64,27 +70,23 @@ def caption(canvas, x0, text, size=230):
         for (t, accent), w in zip(parts, widths):
             d.text((x, y), t, font=f, fill=ACCENT if accent else INK, anchor="la")
             x += w
-        y += int(size * 1.06)
+        y += int(size * 1.04)
     return y
 
 
-def scene(lang, tiles=True):
+def scene(lang, tiles=False):
+    """Three frames side by side; each phone is big (the screen 90 % of the
+    frame's width), straight, and cut by the bottom edge just under the
+    caption, so what is on the screen can be read."""
     ms.CW = CW
     canvas = ground()
     shapes(canvas)
-    shots = {n: Image.open(SRC / lang / f"{n}.png").convert("RGB") for n, _ in FRAMES[lang]}
-    sw = 940
+    sw = 1160
     sh = sw * H // W
-    top = 780
-    ms.phone(canvas, shots["song"], W / 2 + 40, top + sh / 2 + 40, sw, angle=6)
-    ms.phone(canvas, shots["live"], W + W / 2, top + sh / 2, sw)
-    ms.phone(canvas, shots["library"], 2 * W + W / 2, top + sh / 2, sw)
-    # chord tiles on the seams, as on the app's track
-    if tiles:
-        ms.tile(canvas, "Am", W, 1300, 250, current=False)
-        ms.tile(canvas, "E", 2 * W, 1750, 250, current=False)
-    for i, (_, head) in enumerate(FRAMES[lang]):
-        caption(canvas, i * W, head)
+    for i, (name, head) in enumerate(FRAMES[lang]):
+        shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
+        under = caption(canvas, i * W, head)
+        ms.phone(canvas, shot, i * W + W / 2, under + 90 + sh / 2, sw)
     return canvas.convert("RGB")
 
 

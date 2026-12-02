@@ -54,9 +54,9 @@ def caption(canvas, x0, text, size, align="left", y=160):
     d = ImageDraw.Draw(canvas)
     lines = text.split("\n")
     f = font("Vollkorn-Bold.ttf", size)
-    while max(_width(d, l, f) for l in lines) > W - 160:
-        size -= 4
-        f = font("Vollkorn-Bold.ttf", size)
+    widest = max(_width(d, l, f) for l in lines)
+    if widest > W - 140:                                 # one size in both languages: never shrunk
+        raise ValueError(f"caption too wide ({widest:.0f} px): {text!r}")
     for line in lines:
         parts = _parts(line)
         widths = [d.textlength(t, font=f) for t, _ in parts]
@@ -73,10 +73,10 @@ def frames(photo, lang):
     song = Image.open(SRC / lang / "song.png").convert("RGB")
     sw = 900
     ms.phone(canvas, song, W, 960 + (sw * H // W) / 2, sw, angle=-5)
-    caption(canvas, 0, CAPTIONS[lang][0], 250, "left")
-    caption(canvas, W, CAPTIONS[lang][1], 230, "center")
+    caption(canvas, 0, CAPTIONS[lang][0], 230, "left")
+    caption(canvas, W, CAPTIONS[lang][1], 220, "center")
     pair = canvas.convert("RGB")
-    third = mg.scene(lang, tiles=False).crop((W, 0, 2 * W, H))
+    third = mg.scene(lang).crop((W, 0, 2 * W, H))     # Live
     return [pair.crop((0, 0, W, H)), pair.crop((W, 0, 2 * W, H)), third]
 
 
