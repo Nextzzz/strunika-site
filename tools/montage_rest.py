@@ -18,12 +18,18 @@ import montage_photo as mp
 from montage import SRC, ROOT, W, H
 
 OUT = ROOT / "shots" / "store-photo"
-GOLD_TOP, GOLD_BOTTOM = (234, 194, 106), (210, 164, 70)
-SHAPE = (196, 148, 56)                       # a step darker than the ground
-SHAPE_LIGHT = (246, 214, 140)                # and one lighter
-SHAPE_DARK = (176, 128, 44)                  # low down, under the phones' shadow
-INK = (22, 17, 11)
-ACCENT = (122, 63, 20)                       # deep copper: reads on gold
+
+# Two looks to compare (user, 2026-12-02, after Chordify's store frames:
+# plain muted circles running as a wave across the seams, never under the
+# caption, so the text stands on a plain ground).
+THEMES = {
+    "gold": dict(top=(234, 194, 106), bottom=(214, 168, 76), shape=(196, 146, 58),
+                 ink=(22, 17, 11), accent=(122, 63, 20), shade=(90, 60, 20, 80)),
+    "dark": dict(top=(40, 28, 19), bottom=(24, 17, 12), shape=(92, 66, 32),
+                 ink=(250, 234, 198), accent=(255, 204, 104), shade=(0, 0, 0, 200)),
+}
+THEME = THEMES["gold"]
+REST_TILT_SCALE, REST_WHOLE_SCALE = 0.76, 0.70
 
 FRAMES = {
     "en": [
@@ -48,24 +54,24 @@ FRAMES = {
 
 
 def ground(n):
-    img = Image.new("RGB", (n * W, H), GOLD_BOTTOM)
-    top = Image.new("RGB", (n * W, H), GOLD_TOP)
+    t = THEME
+    img = Image.new("RGB", (n * W, H), t["bottom"])
+    top = Image.new("RGB", (n * W, H), t["top"])
     mask = Image.linear_gradient("L").resize((n * W, H)).point(lambda v: 255 - v)
     img = Image.composite(top, img, mask).convert("RGBA")
-    # Big circles on the seams, a step darker or lighter than the ground, so
-    # the frames read as one strip in the store; a few small ones between.
-    # The phones take most of each frame, so the shapes live where they do
-    # not: the seams (the gutters between phones) and the top corners.
     d = ImageDraw.Draw(img)
+    # A wave of circles: on every seam one, in the middle and low in turn,
+    # big and smaller in turn, and a small one in the far top corners. Half
+    # of each seam's circle is in either frame; none reaches the caption.
     for k in range(n + 1):
         x = k * W
-        # a big circle on every seam, high or low in turn
-        r = 470
-        y = 330 if k % 2 else 2300
-        d.ellipse([x - r, y - r, x + r, y + r], fill=SHAPE if k % 2 else SHAPE_DARK)
-        # a ring round it, lighter
-        R = r + 70
-        d.ellipse([x - R, y - R, x + R, y + R], outline=SHAPE_LIGHT, width=18)
+        if k % 2:
+            r, y = 400, 1350
+        else:
+            r, y = 300, 2380
+        d.ellipse([x - r, y - r, x + r, y + r], fill=t["shape"])
+        if k % 3 == 1:
+            d.ellipse([x - 150, -70, x + 150, 230], fill=t["shape"])
     return img
 
 
@@ -73,7 +79,9 @@ def place(canvas, x0, shot, head, angle):
     """As frames 1-3 place theirs (montage_photo.panorama)."""
     baseline = mp.caption(canvas, x0, head, 220, "center", y=mp.CAPTION_TOP, draw=False)
     body_top = baseline + mp.CAPTION_GAP
-    scale = mp.TILT_SCALE if angle else (H - mp.BOTTOM_GAP - body_top) / (H + 2 * ms.BEZEL / 0.77)
+    # Smaller than on frames 1-3 (Chordify: about 70 % of the frame), so the
+    # circles behind show between and around the phones.
+    scale = REST_TILT_SCALE if angle else min(REST_WHOLE_SCALE, (H - mp.BOTTOM_GAP - body_top) / (H + 2 * ms.BEZEL / 0.77))
     sw, sh = int(W * scale), int(H * scale)
     bezel_px = max(4, int(ms.BEZEL * scale / 0.77))
     m = bezel_px + int(18 * scale / 0.77) + 4
@@ -84,7 +92,7 @@ def place(canvas, x0, shot, head, angle):
     phone_top_mid = body_top + (sw / 2 + bezel_px) * math.sin(a)
     block = baseline - mp.CAPTION_TOP
     mp.caption(canvas, x0, head, 220, "center", y=(phone_top_mid - block) / 2,
-               ink=INK, accent=ACCENT, shade=(90, 60, 20, 90))
+               ink=THEME["ink"], accent=THEME["accent"], shade=THEME["shade"])
 
 
 def frames(lang):
@@ -103,9 +111,15 @@ def frames(lang):
 
 
 def main(argv):
+    global THEME
+    theme = "gold"
+    if "--dark" in argv:
+        theme = "dark"
+        argv = [a for a in argv if a != "--dark"]
+    THEME = THEMES[theme]
     for lang in FRAMES:
         if argv and argv[0] != lang: continue
-        out = OUT / lang
+        out = OUT / lang if theme == "gold" else ROOT / "shots" / "store-dark" / lang
         out.mkdir(parents=True, exist_ok=True)
         fs = frames(lang)
         for i, (name, f) in enumerate(fs, 4):
