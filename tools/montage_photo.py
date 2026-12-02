@@ -125,6 +125,9 @@ CAPTION_GAP = 85                             # last baseline to the phone's top,
 TILT = {"library": 6, "live": -6}            # frames 1 and 3: tilted and cut
 TILT_SCALE = 0.90                            # their screens 90 % of the frame width: turned, they still fit across
 BEZEL = 10                                   # the black frame round the screen almost gone (user, 2026-12-02)
+SPILL = 600                                  # canvas past frame 3, for the phone that reaches into frame 4
+SHIFT = {"live": 240}                       # the Live phone moved right, over the seam into frame 4
+LAST_SPILL = None
 
 
 def panorama(photo, lang):
@@ -132,9 +135,12 @@ def panorama(photo, lang):
     phone, straight, cut at a natural break of its screen, under a caption
     of one size set high (user, 2026-12-02: less room above the text, more
     for the screen). All three screens start at the same height."""
-    ms.CW = 3 * W
+    # The canvas runs SPILL past frame 3: the last phone reaches into frame 4
+    # (user, 2026-12-02), and that part is handed to montage_rest.py.
+    ms.CW = 3 * W + SPILL
     ms.BEZEL = BEZEL                             # thin: the screen as big as the phone allows
-    canvas = graded(photo, 3 * W, H, H, 160, fade=1500, power=0.9)
+    canvas = graded(photo, 3 * W + SPILL, H, H, 160, fade=1500, power=0.9)
+    global LAST_SPILL
     for i, (name, head) in enumerate(PANORAMA[lang]):
         shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
         # Measured first: the phone stands under where the caption would be
@@ -162,7 +168,15 @@ def panorama(photo, lang):
         a = math.radians(abs(angle))
         rot_h = iw * math.sin(a) + ih * math.cos(a)
         cy = body_top - (m - max(4, int(ms.BEZEL * scale / 0.77))) * math.cos(a) + rot_h / 2
-        ms.phone(canvas, shot, i * W + W / 2, cy, sw, angle=angle)
+        shift = SHIFT.get(name, 0)
+        if i == 2:
+            # On a layer of its own: what crosses into frame 4 is kept.
+            layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+            ms.phone(layer, shot, i * W + W / 2 + shift, cy, sw, angle=angle)
+            canvas.alpha_composite(layer)
+            LAST_SPILL = layer.crop((3 * W, 0, 3 * W + SPILL, H))
+        else:
+            ms.phone(canvas, shot, i * W + W / 2 + shift, cy, sw, angle=angle)
         # The caption centred between the frame's top edge and the phone
         # (user, 2026-12-02), the phone taken at the middle of the frame: a
         # tilted phone's top edge is lower there than at its highest corner.
@@ -181,6 +195,7 @@ def main(argv):
         out = OUT / lang
         out.mkdir(parents=True, exist_ok=True)
         fs = panorama(photo, lang)
+        LAST_SPILL.save(out / "_spill_3to4.png")         # montage_rest.py lays it on frame 4
         for i, (f, name) in enumerate(zip(fs, ("library", "song", "live")), 1):
             f.save(out / f"0{i}_{name}.png", optimize=True)
         prev = Image.new("RGB", (3 * W + 80, H), (255, 255, 255))

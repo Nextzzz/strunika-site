@@ -103,6 +103,10 @@ def frames(lang):
     ms.CW = n * W
     ms.BEZEL = mp.BEZEL
     canvas = ground(n)
+    # The part of frame 3's phone that reaches over the seam (montage_photo.py).
+    spill = OUT / lang / "_spill_3to4.png"
+    if spill.exists():
+        canvas.alpha_composite(Image.open(spill).convert("RGBA"), (0, 0))
     for i, (name, head) in enumerate(items):
         shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
         # Frame 4 follows frame 3 (tilted): whole first, then tilted, and so on.
