@@ -57,11 +57,17 @@ def caption(canvas, x0, text, size, align="left", y=160):
     widest = max(_width(d, l, f) for l in lines)
     if widest > W - 100:                                 # one size in both languages: never shrunk
         raise ValueError(f"caption too wide ({widest:.0f} px): {text!r}")
+    # y is where the ink of the first line starts, not the font's ascender
+    # line, which stands well above the letters (user, 2026-12-02: the gap
+    # above the caption looked bigger than asked for).
+    y -= min(f.getbbox(t, anchor="la")[1] for t, _ in _parts(lines[0]) if t.strip())
     # A small soft shadow under the letters (user, 2026-12-02), drawn first.
     shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     sd = ImageDraw.Draw(shadow)
     placed = []
+    bottom = 0
     for line in lines:
+        bottom = y + f.getmetrics()[0]                 # the baseline: descenders do not move the phone
         parts = _parts(line)
         widths = [d.textlength(t, font=f) for t, _ in parts]
         x = x0 + 90 if align == "left" else x0 + W / 2 - sum(widths) / 2
@@ -69,11 +75,12 @@ def caption(canvas, x0, text, size, align="left", y=160):
             placed.append((x, y, t, gold))
             sd.text((x, y + 8), t, font=f, fill=(8, 4, 0, 220), anchor="la")
             x += w
-        y += int(size * 1.0)
+        y += int(size * 0.98)
     canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(12)))
     d = ImageDraw.Draw(canvas)
     for x, yy, t, gold in placed:
         d.text((x, yy), t, font=f, fill=GOLD if gold else CREAM, anchor="la")
+    return bottom                                        # the last line's baseline
 
 
 def frames(photo, lang):
@@ -101,11 +108,11 @@ PANORAMA = {
 # under its seek bar, the Live tab under its buttons, the library after its
 # third song.
 CUT = {"library": 2300, "live": 2475}         # the song page (frame 2) is shown whole
-CAPTION_TOP, PHONE_TOP = 30, 880            # less room above the captions (user, 2026-12-02)
-BOTTOM_GAP = 45                              # under a phone shown whole
+CAPTION_TOP, PHONE_TOP = 45, 880            # the letters' top edge, px from the frame's top (user, 2026-12-02: less room)
+BOTTOM_GAP = 30                              # under a phone shown whole
 CUT_SCALE = 0.80                             # screen 80 % of the frame's width
 # A screen not in CUT is shown whole.
-CAPTION_GAP = 50                             # caption to the phone's top, every frame
+CAPTION_GAP = 85                             # last baseline to the phone's top, every frame
 TILT = {"library": 6, "live": -6}            # frames 1 and 3: tilted and cut
 TILT_SCALE = 0.90                            # their screens 90 % of the frame width: turned, they still fit across
 BEZEL = 10                                   # the black frame round the screen almost gone (user, 2026-12-02)
@@ -121,11 +128,11 @@ def panorama(photo, lang):
     canvas = graded(photo, 3 * W, H, H, 160, fade=1500, power=0.9)
     for i, (name, head) in enumerate(PANORAMA[lang]):
         shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
-        caption(canvas, i * W, head, 220, "center", y=CAPTION_TOP)
+        baseline = caption(canvas, i * W, head, 220, "center", y=CAPTION_TOP)
         lines = head.count("\n") + 1
         # The phone's highest point stands the same distance under the
         # caption on every frame (user, 2026-12-02).
-        body_top = CAPTION_TOP + 220 * lines + CAPTION_GAP
+        body_top = baseline + CAPTION_GAP
         angle = TILT.get(name, 0)
         if angle:
             # Tilted and cut by the frame's bottom edge (user, 2026-12-02),
