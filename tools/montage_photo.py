@@ -26,7 +26,7 @@ CAPTIONS = {
 }
 
 
-def graded(photo, w, h, photo_h, x0):
+def graded(photo, w, h, photo_h, x0, fade=900, power=1.6):
     """The photo scaled to photo_h, standing on the bottom edge, the window
     from x0; graded to warm gold (the guitar is blue-grey in the original)
     and darkened at the top, where the captions stand."""
@@ -43,8 +43,8 @@ def graded(photo, w, h, photo_h, x0):
     shade = Image.new("L", (w, h), 0)
     d = ImageDraw.Draw(shade)
     top = h - photo_h
-    for y in range(top + 900):
-        v = 255 if y < top else int(255 * (1 - (y - top) / 900) ** 1.6)
+    for y in range(top + fade):
+        v = 255 if y < top else int(255 * (1 - (y - top) / fade) ** power)
         d.line([(0, y), (w, y)], fill=v)
     canvas = Image.composite(Image.new("RGB", (w, h), (22, 17, 11)), canvas, shade)
     return canvas.convert("RGBA")
@@ -55,7 +55,7 @@ def caption(canvas, x0, text, size, align="left", y=160):
     lines = text.split("\n")
     f = font("Vollkorn-Bold.ttf", size)
     widest = max(_width(d, l, f) for l in lines)
-    if widest > W - 140:                                 # one size in both languages: never shrunk
+    if widest > W - 100:                                 # one size in both languages: never shrunk
         raise ValueError(f"caption too wide ({widest:.0f} px): {text!r}")
     for line in lines:
         parts = _parts(line)
@@ -80,14 +80,38 @@ def frames(photo, lang):
     return [pair.crop((0, 0, W, H)), pair.crop((W, 0, 2 * W, H)), third]
 
 
+PANORAMA = {
+    "en": [("song", "Chords for\n**any song**"), ("live", "Play and\nsee the\n**chords**"), ("library", "YouTube,\nfiles or\n**your music**")],
+    "uk": [("song", "Акорди\n**будь-якої**\n**пісні**"), ("live", "Грай і бач\n**акорди**"), ("library", "З YouTube,\nфайлів\n**і музики**")],
+}
+
+
+def panorama(photo, lang):
+    """The photo across all three frames (user, 2026-12-02: a phone split
+    between two frames is not wanted); each frame has its own whole phone,
+    straight and cut by the bottom edge, under a caption of one size."""
+    ms.CW = 3 * W
+    canvas = graded(photo, 3 * W, H, H, 160, fade=1500, power=0.9)
+    sw = 960
+    sh = sw * H // W
+    for i, (name, head) in enumerate(PANORAMA[lang]):
+        shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
+        lines = head.count("\n") + 1
+        caption(canvas, i * W, head, 220, "center", y=150)
+        under = 150 + int(220 * 1.05) * lines
+        ms.phone(canvas, shot, i * W + W / 2, under + 90 + sh / 2, sw)
+    c = canvas.convert("RGB")
+    return [c.crop((i * W, 0, (i + 1) * W, H)) for i in range(3)]
+
+
 def main(argv):
     photo = argv[0]
     for lang in ("en", "uk"):
         if len(argv) > 1 and argv[1] != lang: continue
         out = OUT / lang
         out.mkdir(parents=True, exist_ok=True)
-        fs = frames(photo, lang)
-        for i, (f, name) in enumerate(zip(fs, ("photo", "song", "live")), 1):
+        fs = panorama(photo, lang)
+        for i, (f, name) in enumerate(zip(fs, ("song", "live", "library")), 1):
             f.save(out / f"0{i}_{name}.png", optimize=True)
         prev = Image.new("RGB", (3 * W + 80, H), (255, 255, 255))
         for i, f in enumerate(fs):
