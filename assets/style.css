@@ -91,6 +91,8 @@ p { margin: 0; }
 .top .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; height: 64px; position: relative; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-family: var(--display); font-weight: 700; font-size: 22px; }
 .brand:hover { text-decoration: none; }
+/* Vollkorn's ink sits high in its line box (no descenders in the name): measured 0.12 em above the mark's centre, so the name drops by that (user, 2026-12-03) */
+.brand span { position: relative; top: 0.12em; }
 .brand .mark { width: 44px; height: 24px; }
 /* the header's name and logo a size up from the footer's (user, 2026-12-03); they step back down on phones */
 .top .brand { font-size: 28px; gap: 12px; }
