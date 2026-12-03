@@ -92,6 +92,9 @@ p { margin: 0; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-family: var(--display); font-weight: 700; font-size: 22px; }
 .brand:hover { text-decoration: none; }
 .brand .mark { width: 44px; height: 24px; }
+/* the header's name and logo a size up from the footer's (user, 2026-12-03); they step back down on phones */
+.top .brand { font-size: 28px; gap: 12px; }
+.top .brand .mark { width: 60px; height: 33px; }
 .mark-dark { display: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mark-dark { display: block; } :root:not([data-theme="light"]) .mark-light { display: none; } }
 :root[data-theme="dark"] .mark-dark { display: block; }
@@ -124,12 +127,15 @@ p { margin: 0; }
 @media (max-width: 960px) {
   .top .btn-sm { padding: 0 12px; }
   .brand { font-size: 20px; gap: 8px; }
+  .top .brand { font-size: 23px; gap: 9px; }
+  .top .brand .mark { width: 50px; height: 27px; }
   /* the language and theme switches live in the menu on phones (main.js moves them) */
   .nav .nav-extra { display: flex; align-items: center; gap: 10px; padding: 12px 0 6px; }
   .nav .nav-extra .lang { width: auto; padding: 0 16px; }
 }
 /* when even that is too much, the download button shrinks to an icon; the name and the logo never leave */
 .top .btn-sm .dl-ico { display: none; width: 22px; height: 22px; }
+@media (max-width: 400px) { .top .brand { font-size: 20px; gap: 8px; } .top .brand .mark { width: 44px; height: 24px; } }
 @media (max-width: 360px) { .top .btn-sm { width: 44px; padding: 0; justify-content: center; } .top .btn-sm span { display: none; } .top .btn-sm .dl-ico { display: block; } }
 
 .tools { display: flex; align-items: center; gap: 8px; justify-self: end; }
