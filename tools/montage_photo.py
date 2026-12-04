@@ -160,6 +160,39 @@ def paused(shot):
     return shot
 
 
+def framed(shot):
+    """The Songs tab as 1.0.3 draws it (user, 2026-12-04): a thin frame round
+    the add-a-song cards in the filter chips' own colour (Separator, 1 pt) and
+    a chosen star filled whole, not a thicker outline. Coordinates measured on
+    shots/appstore/*/library.png (3 px to the point)."""
+    shot = shot.copy()
+    s = 4                                              # supersampled
+    # The frame: 1 pt drawn inside the card's edge, softened like the chips'
+    # own edge in the same capture.
+    lay = Image.new("RGBA", (W * s, 1000 * s), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(lay)
+    for x0, y0, x1, y1 in ((59.5, 365.5, 1230.5, 534), (59.5, 564.5, 630.5, 733.5), (659.5, 564.5, 1230.5, 733.5),
+                           (59.5, 761.5, 630.5, 930), (659.5, 761.5, 1230.5, 930)):
+        ld.rounded_rectangle([x0 * s, y0 * s, x1 * s, y1 * s], radius=46 * s, outline=(58, 46, 28, 255), width=3 * s)
+    lay = lay.resize((W, 1000), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.6))
+    shot.paste(lay, (0, 0), lay)
+    # The chosen stars: Icons.cs "star" in its 24 box at 2.5 px a unit,
+    # filled and stroked 1.8 in the star's gold over the old outline.
+    star = [(3.3, 9.8), (9.4, 9.1), (12, 3.5), (14.6, 9.1), (20.7, 9.8), (16.2, 14), (17.4, 20), (12, 17), (6.6, 20), (7.8, 14)]
+    d = ImageDraw.Draw(shot)
+    for cy in (1438.5, 2124.5):
+        cx, u = 1133, 2.5
+        d.rectangle([cx - 30, cy - 29, cx + 30, cy + 29], fill=(33, 26, 16))
+        big = Image.new("RGBA", (80 * s, 80 * s), (0, 0, 0, 0))
+        pts = [((40 + (x - 12) * u) * s, (40 + (y - 11.75) * u) * s) for x, y in star]
+        bd = ImageDraw.Draw(big)
+        bd.polygon(pts, fill=(255, 202, 89, 255))
+        bd.line(pts + pts[:1], fill=(255, 202, 89, 255), width=int(1.8 * u * s), joint="curve")
+        big = big.resize((80, 80), Image.LANCZOS)
+        shot.paste(big, (int(cx - 40), int(cy - 40)), big)
+    return shot
+
+
 def panorama(photo, lang):
     """The photo across all three frames; each frame has its own whole
     phone, straight, cut at a natural break of its screen, under a caption
@@ -175,6 +208,8 @@ def panorama(photo, lang):
         shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
         if name == "song":
             shot = paused(shot)
+        if name == "library":
+            shot = framed(shot)
         # Measured first: the phone stands under where the caption would be
         # at CAPTION_TOP; the caption is then drawn centred in the room above
         # the phone (see below).
