@@ -63,7 +63,7 @@ def edit_track(shot):
     import numpy as np
     a = np.asarray(shot, dtype=np.float32).copy()
     bg, old, new = (np.array(c, np.float32) for c in ((22, 17, 11), (44, 35, 22), (74, 59, 37)))
-    band = a[760:1900]
+    band = a[820:1960]
     axis = old - bg
     t = np.clip(((band - bg) @ axis) / (axis @ axis), 0, 1.2)
     off = np.linalg.norm(band - (bg + t[..., None] * axis), axis=2)
