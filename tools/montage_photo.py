@@ -10,7 +10,7 @@ commercial use, no attribution required), kept out of the repository.
 Writes shots/store-photo/<lang>/0{1,2,3}_*.png and _preview.png.
 """
 import sys, math, pathlib
-from PIL import Image, ImageDraw, ImageOps, ImageEnhance, ImageFilter
+from PIL import Image, ImageDraw, ImageOps, ImageEnhance, ImageFilter, ImageFont
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import montage_scene as ms
@@ -160,6 +160,40 @@ def paused(shot):
     return shot
 
 
+# The add-a-song cards' labels as 1.0.2 has them (user, 2026-12-05): the
+# source alone, no "From". Drawn in the capture's own font (Segoe UI Bold,
+# 15 pt at 3 px a point: "From a file" measures 222 px there and 225 here).
+RELABEL = {"en": ("File", "Music"), "uk": ("Файл", "Музика")}
+
+
+def relabel(shot, lang):
+    import numpy as np
+    shot = shot.copy()
+    a = np.array(shot).astype(int)
+    f = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 45 * 4)
+    card, ink = (33, 26, 16), (246, 227, 176)
+    y0, y1 = 600, 700                                   # the cards' middle band: icon and label
+    for (x0, x1), text in zip(((60, 630), (660, 1230)), RELABEL[lang]):
+        band = a[y0:y1, x0:x1]
+        gold = (band.sum(2) > 250) & ((band[..., 0] - band[..., 2]) > 110)
+        xs = np.where(gold.any(0))[0]
+        icx = x0 + (xs.min() + xs.max()) / 2            # the icon's centre; its box is 22 pt = 66 px
+        icon = shot.crop((int(icx - 33), y0, int(icx + 33), y1))
+        ImageDraw.Draw(shot).rectangle([x0 + 24, y0, x1 - 24, y1], fill=card)
+        # icon, 10 pt, the label; centred in the card as the stack is
+        tw = f.getlength(text) / 4
+        left = (x0 + x1) / 2 - (66 + 30 + tw) / 2
+        shot.paste(icon, (int(round(left)), y0))
+        # the label drawn at 4x, brought down to the capture's 1.25 px a point
+        # and back up, so it is as soft as the words around it
+        lay = Image.new("RGBA", (int(tw * 4) + 80, 100 * 4), card + (0,))
+        ImageDraw.Draw(lay).text((40, (632 - 15 - y0) * 4), text, font=f, fill=ink + (255,))
+        small = lay.resize((round(lay.width * 1.25 / 12), round(lay.height * 1.25 / 12)), Image.LANCZOS)
+        back = small.resize((lay.width // 4, lay.height // 4), Image.LANCZOS)
+        shot.paste(back, (int(round(left + 66 + 30 - 10 + 4.5)), y0), back)
+    return shot
+
+
 def framed(shot):
     """The Songs tab as 1.0.3 draws it (user, 2026-12-04): a thin frame round
     the add-a-song cards in the filter chips' own colour (Separator, 1 pt) and
@@ -209,7 +243,7 @@ def panorama(photo, lang):
         if name == "song":
             shot = paused(shot)
         if name == "library":
-            shot = framed(shot)
+            shot = framed(relabel(shot, lang))
         # Measured first: the phone stands under where the caption would be
         # at CAPTION_TOP; the caption is then drawn centred in the room above
         # the phone (see below).
