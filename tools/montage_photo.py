@@ -10,6 +10,7 @@ commercial use, no attribution required), kept out of the repository.
 Writes shots/store-photo/<lang>/0{1,2,3}_*.png and _preview.png.
 """
 import sys, math, pathlib
+import numpy as np
 from PIL import Image, ImageDraw, ImageOps, ImageEnhance, ImageFilter, ImageFont
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -194,6 +195,9 @@ def relabel(shot, lang):
     return shot
 
 
+SURFACE1, RAISED, RAISED_STROKE = (33, 26, 16), (47, 38, 24), (85, 68, 43)   # Tokens.cs, dark
+
+
 def framed(shot):
     """The Songs tab as 1.0.3 draws it (user, 2026-12-04): a thin frame round
     the add-a-song cards in the filter chips' own colour (Separator, 1 pt) and
@@ -203,11 +207,26 @@ def framed(shot):
     s = 4                                              # supersampled
     # The frame: 1 pt drawn inside the card's edge, softened like the chips'
     # own edge in the same capture.
+    cards = ((59.5, 365.5, 1230.5, 534), (59.5, 564.5, 630.5, 733.5), (659.5, 564.5, 1230.5, 733.5),
+             (59.5, 761.5, 630.5, 930), (659.5, 761.5, 1230.5, 930))
+    # The fill (user, 2026-12-05): Surface1 #211A10 -> Raised #2F2618. Every
+    # pixel is read as card colour blended with ink (icon, label), and only
+    # the card's share moves, so the text and its antialiasing stay as drawn.
+    mask = Image.new("L", (W, 1000), 0)
+    md = ImageDraw.Draw(mask)
+    for x0, y0, x1, y1 in cards:
+        md.rounded_rectangle([x0, y0, x1, y1], radius=46, fill=255)
+    a = np.asarray(shot, dtype=np.float32)
+    top = a[:1000]
+    card, raised = np.array(SURFACE1, np.float32), np.array(RAISED, np.float32)
+    ink = np.clip(np.linalg.norm(top - card, axis=2) / 90.0, 0, 1)
+    share = (1 - ink) * (np.asarray(mask, np.float32) / 255)
+    top += share[..., None] * (raised - card)
+    shot = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     lay = Image.new("RGBA", (W * s, 1000 * s), (0, 0, 0, 0))
     ld = ImageDraw.Draw(lay)
-    for x0, y0, x1, y1 in ((59.5, 365.5, 1230.5, 534), (59.5, 564.5, 630.5, 733.5), (659.5, 564.5, 1230.5, 733.5),
-                           (59.5, 761.5, 630.5, 930), (659.5, 761.5, 1230.5, 930)):
-        ld.rounded_rectangle([x0 * s, y0 * s, x1 * s, y1 * s], radius=46 * s, outline=(58, 46, 28, 255), width=3 * s)
+    for x0, y0, x1, y1 in cards:
+        ld.rounded_rectangle([x0 * s, y0 * s, x1 * s, y1 * s], radius=46 * s, outline=RAISED_STROKE + (255,), width=3 * s)
     lay = lay.resize((W, 1000), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.6))
     shot.paste(lay, (0, 0), lay)
     # The chosen stars: Icons.cs "star" in its 24 box at 2.5 px a unit,
