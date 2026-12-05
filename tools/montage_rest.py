@@ -53,6 +53,24 @@ FRAMES = {
 }
 
 
+
+def edit_track(shot):
+    """The conveyor while editing is a step lighter in 1.0.3 (user, 2026-12-05):
+    Surface2 #2C2316 -> EditTrack #4A3B25 on the wave. Each pixel of the band
+    is read as the ground (Bg) blended toward Surface2, and keeps its blend
+    toward the new colour; anything off that line (the gold pill, the
+    cursor) is left as it was."""
+    import numpy as np
+    a = np.asarray(shot, dtype=np.float32).copy()
+    bg, old, new = (np.array(c, np.float32) for c in ((22, 17, 11), (44, 35, 22), (74, 59, 37)))
+    band = a[760:1900]
+    axis = old - bg
+    t = np.clip(((band - bg) @ axis) / (axis @ axis), 0, 1.2)
+    off = np.linalg.norm(band - (bg + t[..., None] * axis), axis=2)
+    on = (off < 4) & (t > 0.02)
+    band[on] = bg + t[on][:, None] * (new - bg)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
 def ground(n):
     t = THEME
     img = Image.new("RGB", (n * W, H), t["bottom"])
@@ -109,6 +127,8 @@ def frames(lang):
         canvas.alpha_composite(Image.open(spill).convert("RGBA"), (0, 0))
     for i, (name, head) in enumerate(items):
         shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
+        if name == "editor":
+            shot = edit_track(shot)
         # Frame 4 follows frame 3 (tilted): whole first, then tilted, and so on.
         angle = 0 if i % 2 == 0 else (6 if i % 4 == 1 else -6)
         place(canvas, i * W, shot, head, angle)
