@@ -198,13 +198,15 @@ def relabel(shot, lang):
 SURFACE1, RAISED, RAISED_STROKE = (33, 26, 16), (47, 38, 24), (85, 68, 43)   # Tokens.cs, dark
 
 
-def framed(shot):
+def framed(shot, cards=True):
     """The Songs tab as 1.0.3 draws it (user, 2026-12-04): a thin frame round
     the add-a-song cards in the filter chips' own colour (Separator, 1 pt) and
     a chosen star filled whole, not a thicker outline. Coordinates measured on
     shots/appstore/*/library.png (3 px to the point)."""
     shot = shot.copy()
     s = 4                                              # supersampled
+    if not cards:
+        return stars(shot, s)
     # The frame: 1 pt drawn inside the card's edge, softened like the chips'
     # own edge in the same capture.
     cards = ((59.5, 365.5, 1230.5, 534), (59.5, 564.5, 630.5, 733.5), (659.5, 564.5, 1230.5, 733.5),
@@ -229,6 +231,10 @@ def framed(shot):
         ld.rounded_rectangle([x0 * s, y0 * s, x1 * s, y1 * s], radius=46 * s, outline=RAISED_STROKE + (255,), width=3 * s)
     lay = lay.resize((W, 1000), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.6))
     shot.paste(lay, (0, 0), lay)
+    return stars(shot, s)
+
+
+def stars(shot, s=4):
     # The chosen stars: Icons.cs "star" in its 24 box at 2.5 px a unit,
     # filled and stroked 1.8 in the star's gold over the old outline.
     star = [(3.3, 9.8), (9.4, 9.1), (12, 3.5), (14.6, 9.1), (20.7, 9.8), (16.2, 14), (17.4, 20), (12, 17), (6.6, 20), (7.8, 14)]
@@ -262,7 +268,10 @@ def panorama(photo, lang):
         if name == "song":
             shot = paused(shot)
         if name == "library":
-            shot = framed(relabel(shot, lang))
+            # Since 1.0.4 the capture itself has the cards as the app draws them
+            # (bigger icons filled in gold, labels, fill and frame: 2026-12-07);
+            # only the chosen stars of the older list below are filled here.
+            shot = framed(shot, cards=False)
         # Measured first: the phone stands under where the caption would be
         # at CAPTION_TOP; the caption is then drawn centred in the room above
         # the phone (see below).
