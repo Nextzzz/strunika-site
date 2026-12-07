@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Strunika Privacy Policy · Політика приватності Strunika</title>
-<meta name="description" content="Strunika collects no personal data: no accounts, analytics or trackers; audio and chords stay on your phone, YouTube plays in the official player. Strunika не збирає персональних даних.">
+<meta name="description" content="Strunika collects no personal data: no accounts, analytics or trackers; audio and your library stay on your phone, YouTube plays in the official player, and only a YouTube video ID goes to our song server. Strunika не збирає персональних даних.">
 <link rel="canonical" href="https://strunika.com/privacy.html">
 <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,9 +42,9 @@
   <div class="wrap doc" lang="en">
     <p class="eyebrow">Privacy</p>
     <h2>Strunika Privacy Policy</h2>
-    <p>Updated 18 November 2026. Applies to Strunika for iPhone and for Android.</p>
+    <p>Updated 7 December 2026. Applies to Strunika for iPhone and for Android.</p>
     <h3>In short</h3>
-    <p>Strunika does not collect, store or transmit personal data. The app has no accounts, no analytics, no advertising, no trackers and no third-party data-collection SDKs. Its App Store listing is marked "Data Not Collected", and its Google Play listing declares that no data is collected or shared.</p>
+    <p>Strunika does not collect, store or transmit personal data. The app has no accounts, no analytics, no advertising, no trackers and no third-party data-collection SDKs. The one thing it sends to us is the ID of a YouTube video you add, so that our song server can return chords for it; that request carries nothing that identifies you or your device, and nothing the app sends is linked to you or used for tracking.</p>
     <h3>What stays on the device</h3>
     <ul>
       <li>Audio files, recordings and Live takes you add are stored in the app's storage on your phone. On iPhone they are part of the standard iOS backup; on Android they are not backed up.</li>
@@ -61,8 +61,12 @@
     <p>If you put the app away while a song is being analysed, Android shows a notification that the analysis is running and another when it is done. Notifications are used for nothing else and can be turned off in Android Settings.</p>
     <h3>YouTube</h3>
     <p>You choose a video on the official YouTube page opened inside the app, and it plays in the official embedded YouTube player; both are subject to the YouTube Terms of Service and Google's Privacy Policy. For chord recognition the app processes the video's sound on the device, during analysis only: the sound is not stored after analysis and the app never plays it back itself. The library keeps the chords, beats, tempo, key, the link to the video, its title, author and the cover image from YouTube. Strunika is not affiliated with YouTube or Google; YouTube is a trademark of Google LLC.</p>
+    <h3>Song server</h3>
+    <p>When you add a song from YouTube, the app first asks our song server (api.strunika.com) whether it has chords for that video that we have prepared and checked. The request carries only the video's 11-character ID, in its address: no account, device or installation identifier, no audio, nothing about your library. If the server has chords, the app takes them instead of analysing the song on the phone; if it has none, does not answer within two seconds or is switched off, the app analyses the song on the phone as before. For a song whose chords came from the server, the app checks at most once a day, when you open the song, whether we have corrected them; that check sends the same video ID and nothing else, and chords you have edited are never replaced.</p>
+    <p>What the server keeps is about videos, not people: the video ID, its title and author (the server takes them from YouTube's public oEmbed service), how many times the video was asked for in total and on each day, and the first and last day it was asked for. Dates are kept to the day, with no time; the per-day counts are deleted after 90 days. This tells us which songs to prepare first, and none of it can be connected to you.</p>
+    <p>Like any server on the internet, it sees the IP address of your connection while it answers. It does not write it to its database or to any log: it is held in memory only, to limit how many requests one address can make, and forgotten about an hour after the last request from that address. The connection is encrypted (HTTPS). The server runs on a machine rented from Hetzner Online GmbH in Helsinki, Finland (European Union); copies of its database are kept on that machine and in Hetzner's backups.</p>
     <h3>Network</h3>
-    <p>The app goes online in two cases only: to choose, play and analyse YouTube songs, and to fetch a small service-settings file. It contacts only these hosts: youtube.com, googlevideo.com, ytimg.com and img.youtube.com (YouTube and Google), and strunika.com (the settings file flags.json). These requests carry no user or device identifiers. Nothing else is collected or sent. Everything else works offline.</p>
+    <p>The app goes online in three cases only: to choose, play and analyse YouTube songs, to ask our song server for their chords, and to fetch a small service-settings file. It contacts only these hosts: youtube.com, googlevideo.com, ytimg.com and img.youtube.com (YouTube and Google), api.strunika.com (our song server, see above) and strunika.com (the settings file flags.json). These requests carry no user or device identifiers. Nothing else is collected or sent. Everything else works offline.</p>
     <h3>Purchases</h3>
     <p>The Strunika Pro subscription is handled by the App Store on iPhone and by Google Play on Android. We never see your payment details; the app only checks the subscription through StoreKit or Google Play Billing. The subscription renews automatically and is managed in your Apple ID settings or in Google Play (Payments &amp; subscriptions).</p>
     <h3>Crash reports</h3>
@@ -78,9 +82,9 @@
   <div class="wrap doc" lang="uk">
     <p class="eyebrow">Приватність</p>
     <h2>Політика приватності Strunika</h2>
-    <p>Оновлено 18 листопада 2026 року. Стосується Strunika для iPhone і для Android.</p>
+    <p>Оновлено 7 грудня 2026 року. Стосується Strunika для iPhone і для Android.</p>
     <h3>Коротко</h3>
-    <p>Strunika не збирає, не зберігає і не передає персональних даних. У застосунку немає облікових записів, аналітики, реклами, трекерів і сторонніх SDK для збору даних. У картці App Store це позначено як «Дані не збираються», а в картці Google Play заявлено, що дані не збираються і не передаються.</p>
+    <p>Strunika не збирає, не зберігає і не передає персональних даних. У застосунку немає облікових записів, аналітики, реклами, трекерів і сторонніх SDK для збору даних. Єдине, що він надсилає нам, — ідентифікатор відео з YouTube, яке ви додаєте, щоб наш сервер пісень міг повернути до нього акорди; цей запит не містить нічого, що вказувало б на вас чи ваш пристрій, і ніщо з надісланого застосунком не пов'язується з вами й не використовується для відстеження.</p>
     <h3>Що залишається на пристрої</h3>
     <ul>
       <li>Аудіофайли, записи та дублі «Наживо», які ви додаєте, зберігаються у сховищі застосунку на вашому телефоні. На iPhone вони входять у стандартну резервну копію iOS; на Android у резервну копію не потрапляють.</li>
@@ -97,8 +101,12 @@
     <p>Якщо згорнути застосунок під час аналізу пісні, Android показує сповіщення про те, що аналіз триває, і ще одне, коли він завершився. Ні для чого іншого сповіщення не використовуються, їх можна вимкнути в Налаштуваннях Android.</p>
     <h3>YouTube</h3>
     <p>Відео ви обираєте на офіційній сторінці YouTube, відкритій у застосунку, а відтворюється воно офіційним вбудованим плеєром YouTube; на обидва поширюються Умови використання YouTube та Політика приватності Google. Для розпізнавання акордів застосунок обробляє звук відео на пристрої і лише під час аналізу: після аналізу звук не зберігається, і застосунок ніколи не відтворює його сам. У бібліотеці залишаються акорди, долі, темп, тональність, посилання на відео, його назва, автор та обкладинка з YouTube. Strunika не пов'язана з YouTube чи Google; YouTube є торговельною маркою Google LLC.</p>
+    <h3>Сервер пісень</h3>
+    <p>Коли ви додаєте пісню з YouTube, застосунок спершу питає наш сервер пісень (api.strunika.com), чи є в нього акорди до цього відео, які ми підготували й перевірили. Запит містить лише 11-символьний ідентифікатор відео в адресі: жодного облікового запису, ідентифікатора пристрою чи встановлення, жодного аудіо, нічого про вашу бібліотеку. Якщо на сервері акорди є, застосунок бере їх замість аналізу пісні на телефоні; якщо їх немає, сервер не відповів за дві секунди або вимкнений, застосунок аналізує пісню на телефоні, як і раніше. Для пісні, акорди якої прийшли із сервера, застосунок не частіше ніж раз на день, коли ви її відкриваєте, перевіряє, чи ми їх не виправили; ця перевірка надсилає той самий ідентифікатор відео і нічого більше, а акорди, які ви правили, ніколи не замінюються.</p>
+    <p>Сервер зберігає дані про відео, а не про людей: ідентифікатор відео, його назву й автора (сервер бере їх із загальнодоступного сервісу oEmbed від YouTube), скільки разів відео питали загалом і в кожен день, а також перший і останній день, коли його питали. Дати зберігаються з точністю до дня, без часу; щоденні лічильники видаляються через 90 днів. Це підказує нам, які пісні готувати першими, і нічого з цього не можна пов'язати з вами.</p>
+    <p>Як і будь-який сервер в інтернеті, він бачить IP-адресу вашого з'єднання, поки відповідає. Він не записує її ні в базу, ні в жоден журнал: адреса тримається лише в пам'яті, щоб обмежити кількість запитів з однієї адреси, і забувається приблизно за годину після останнього запиту з неї. З'єднання зашифроване (HTTPS). Сервер працює на машині, орендованій у Hetzner Online GmbH у Гельсінкі, Фінляндія (Європейський Союз); копії його бази зберігаються на цій машині та в резервних копіях Hetzner.</p>
     <h3>Мережа</h3>
-    <p>Застосунок виходить в інтернет лише в двох випадках: для вибору, відтворення та аналізу пісень із YouTube і для отримання невеликого файлу налаштувань сервісу. Він звертається тільки до таких вузлів: youtube.com, googlevideo.com, ytimg.com та img.youtube.com (YouTube і Google) і strunika.com (файл налаштувань flags.json). Ці запити не містять ідентифікаторів користувача чи пристрою. Нічого іншого застосунок не збирає і не надсилає. Без інтернету все інше працює як завжди.</p>
+    <p>Застосунок виходить в інтернет лише в трьох випадках: для вибору, відтворення та аналізу пісень із YouTube, щоб спитати наш сервер пісень про акорди до них, і для отримання невеликого файлу налаштувань сервісу. Він звертається тільки до таких вузлів: youtube.com, googlevideo.com, ytimg.com та img.youtube.com (YouTube і Google), api.strunika.com (наш сервер пісень, див. вище) і strunika.com (файл налаштувань flags.json). Ці запити не містять ідентифікаторів користувача чи пристрою. Нічого іншого застосунок не збирає і не надсилає. Без інтернету все інше працює як завжди.</p>
     <h3>Покупки</h3>
     <p>Підписка Strunika Pro оформлюється через App Store на iPhone і через Google Play на Android. Ми не бачимо ваших платіжних даних; застосунок лише перевіряє наявність підписки через StoreKit або Google Play Billing. Підписка поновлюється автоматично, керувати нею можна в налаштуваннях Apple ID або в Google Play («Платежі та підписки»).</p>
     <h3>Звіти про збої</h3>
