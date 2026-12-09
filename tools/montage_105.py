@@ -29,8 +29,8 @@ LIVE = {lang: mp.PANORAMA[lang][2] for lang in ("en", "uk")}
 
 
 def rest(lang):
-    """montage_rest.frames with the Live frame in front: tilted first (frame 3
-    is whole now), then whole and tilted in turn."""
+    """montage_rest.frames with the Live frame in front: whole first (frame 3
+    is tilted, as it was), then tilted and whole in turn."""
     items = [LIVE[lang]] + mr.FRAMES[lang]
     n = len(items)
     ms.CW = n * W
@@ -40,7 +40,7 @@ def rest(lang):
         shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
         if name == "editor":
             shot = mr.edit_track(shot)
-        angle = 0 if i % 2 else (-6 if i % 4 == 0 else 6)
+        angle = 0 if i % 2 == 0 else (6 if i % 4 == 1 else -6)
         mr.place(canvas, i * W, shot, head, angle)
     c = canvas.convert("RGB")
     return [(name, c.crop((i * W, 0, (i + 1) * W, H))) for i, (name, _) in enumerate(items)]
@@ -52,6 +52,7 @@ def main(argv):
     for lang in ("en", "uk"):
         if len(argv) > 1 and argv[1] != lang: continue
         mp.PANORAMA[lang] = FIRST[lang]
+        mp.TILT["lyrics"] = -6                   # frame 3 as it was in 1.0.4: tilted and cut (owner, 2026-12-09)
         first = list(zip(("library", "song", "lyrics"), mp.panorama(photo, lang)))
         fs = first + rest(lang)
         for out, size in ((OUT / lang, None), (SMALL / lang, (1179, 2556))):
