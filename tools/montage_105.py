@@ -22,7 +22,7 @@ OUT = ROOT / "shots" / "store-105"
 SMALL = ROOT / "shots" / "store-105-1179"
 
 FIRST = {
-    "en": mp.PANORAMA["en"][:2] + [("lyrics", "**Beats** &\n**Lyrics**")],
+    "en": mp.PANORAMA["en"][:2] + [("lyrics", "**Beats**\n& **Lyrics**")],
     "uk": mp.PANORAMA["uk"][:2] + [("lyrics", "**Біти**\nі **Текст**")],
 }
 LIVE = {lang: mp.PANORAMA[lang][2] for lang in ("en", "uk")}
