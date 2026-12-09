@@ -31,7 +31,9 @@ LIVE = {lang: mp.PANORAMA[lang][2] for lang in ("en", "uk")}
 def rest(lang):
     """montage_rest.frames with the Live frame in front: whole first (frame 3
     is tilted, as it was), then tilted and whole in turn."""
-    items = [LIVE[lang]] + mr.FRAMES[lang]
+    # "Beats" is frame 3's word now: the squares frame is named for what it is (owner, 2026-12-09).
+    grid = {"en": "**Chord**\n**grid**", "uk": "**Сітка**\n**акордів**"}[lang]
+    items = [LIVE[lang]] + [(n, grid if n == "squares" else h) for n, h in mr.FRAMES[lang]]
     n = len(items)
     ms.CW = n * W
     ms.BEZEL = mp.BEZEL
