@@ -32,7 +32,7 @@ def rest(lang):
     """montage_rest.frames with the Live frame in front: whole first (frame 3
     is tilted, as it was), then tilted and whole in turn."""
     # "Beats" is frame 3's word now: the squares frame is named for what it is (owner, 2026-12-09).
-    grid = {"en": "**Chord**\n**grid**", "uk": "**Сітка**\n**акордів**"}[lang]
+    grid = {"en": "**Chord**\ngrid", "uk": "Сітка\n**акордів**"}[lang]
     items = [LIVE[lang]] + [(n, grid if n == "squares" else h) for n, h in mr.FRAMES[lang]]
     n = len(items)
     ms.CW = n * W
