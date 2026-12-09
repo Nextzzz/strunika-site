@@ -55,7 +55,9 @@ def main(argv):
         if len(argv) > 1 and argv[1] != lang: continue
         mp.PANORAMA[lang] = FIRST[lang]
         mp.TILT["lyrics"] = -6                   # frame 3 as it was in 1.0.4: tilted and cut (owner, 2026-12-09)
+        mp.HAZE = 0.6                              # frames 1-3: the photograph darker behind the words
         first = list(zip(("library", "song", "lyrics"), mp.panorama(photo, lang)))
+        mp.HAZE = 0
         fs = first + rest(lang)
         for out, size in ((OUT / lang, None), (SMALL / lang, (1179, 2556))):
             out.mkdir(parents=True, exist_ok=True)

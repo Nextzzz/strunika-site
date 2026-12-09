@@ -51,6 +51,9 @@ def graded(photo, w, h, photo_h, x0, fade=900, power=1.6):
     return canvas.convert("RGBA")
 
 
+HAZE = 0                                     # 0..1: how dark the photograph gets behind a caption (store set of 1.0.5)
+
+
 def caption(canvas, x0, text, size, align="left", y=160, draw=True, ink=None, accent=None, shade=(8, 4, 0, 220)):
     ink = ink or CREAM
     accent = accent or GOLD
@@ -86,6 +89,13 @@ def caption(canvas, x0, text, size, align="left", y=160, draw=True, ink=None, ac
         y += int(size * 0.98)
     if not draw:
         return bottom                                    # measured only
+    if HAZE:
+        # The photograph a little darker behind the words, and only there: the
+        # words' own shape, spread wide and soft (owner, 2026-12-09).
+        wide = shadow.getchannel("A").filter(ImageFilter.MaxFilter(31)).filter(ImageFilter.GaussianBlur(70))
+        haze = Image.new("RGBA", canvas.size, (6, 3, 0, 0))
+        haze.putalpha(wide.point(lambda v: int(min(255, v * 1.5) * HAZE)))
+        canvas.alpha_composite(haze)
     canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(12)))
     d = ImageDraw.Draw(canvas)
     for x, yy, t, gold in placed:
