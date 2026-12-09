@@ -1,7 +1,7 @@
 """Store frames only: the ball caught in flight from the beat being played to
 the next one, with the path it has flown fading behind it. The app itself
 draws the ball without a trail; the resting ball of the capture is painted out.
-  python trail.py   -> raw/<lang>/{lyrics,squares}_ball.png
+  python tools/ball_trail.py   -> D:/Temp/strunika/ui/raw/<lang>/lyrics_ball.png
 """
 import math
 from PIL import Image, ImageDraw, ImageFilter
@@ -54,13 +54,7 @@ def fly(img, p0, p1, lift, at, r, patch=None, fill=None, outline=None):
 R = "D:/Temp/strunika/ui/raw/"
 for lang in ("uk", "en"):
     a = Image.open(R + lang + "/lyrics.png")
-    # words view (Drive By at 1:55, the player open): from above the first square of the row to above the second
-    fly(a, (83, 641), (207, 641), 17, 0.62, 7.5, fill=((120, 628, 150, 652), a.getpixel((60, 641)))).save(R + lang + "/lyrics_ball.png")
-    b = Image.open(R + lang + "/squares.png")
-    # grid: the ball hops inside the squares, from the foot of the played one to the foot of the next
-    bg = b.getpixel((300, 397))
-    fly(b, (339, 397), (455, 397), 46, 0.6, 7.5, fill=((320, 380, 358, 408), bg), outline=(60, 44, 18)).save(R + lang + "/squares_ball.png")
-im = [Image.open(R + f"en/{n}_ball.png").crop(box).resize((538 * 2, (box[3] - box[1]) * 2), Image.LANCZOS)
-      for n, box in (("lyrics", (0, 500, 538, 800)), ("squares", (0, 280, 538, 440)))]
-s = Image.new("RGB", (1076, im[0].height + im[1].height + 10), (60, 60, 60)); s.paste(im[0], (0, 0)); s.paste(im[1], (0, im[0].height + 10))
-s.save("D:/Temp/strunika/ui/trail_check.jpg", quality=90)
+    # words view (Drive By at 1:56, 1.0.5 layout of 2026-12-09): from above the third square of the row to above the fourth.
+    # The squares frame has no ball (owner, 2026-12-09).
+    fly(a, (331, 543), (455, 543), 12, 0.78, 7.5, fill=((422, 531, 450, 553), a.getpixel((60, 543)))).save(R + lang + "/lyrics_ball.png")
+Image.open(R + "en/lyrics_ball.png").crop((0, 400, 538, 700)).resize((1076, 600), Image.LANCZOS).save("D:/Temp/strunika/ui/trail_check.jpg", quality=90)
