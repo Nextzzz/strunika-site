@@ -33,7 +33,8 @@ def rest(lang):
     is tilted, as it was), then tilted and whole in turn."""
     # "Beats" is frame 3's word now: the squares frame is named for what it is (owner, 2026-12-09).
     grid = {"en": "**Chord**\ngrid", "uk": "Сітка\n**акордів**"}[lang]
-    items = [LIVE[lang]] + [(n, grid if n == "squares" else h) for n, h in mr.FRAMES[lang]]
+    items = [LIVE[lang]] + [(n, grid if n == "squares" else h) for n, h in mr.FRAMES[lang]
+                              if n != "setlists"]   # ten frames is the store's limit: the setlists one goes (owner, 2026-12-11)
     n = len(items)
     ms.CW = n * W
     ms.BEZEL = mp.BEZEL
