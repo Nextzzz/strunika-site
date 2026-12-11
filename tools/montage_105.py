@@ -1,5 +1,5 @@
 """Store frames for 1.0.5 (user, 2026-12-08): the song as its words is the new
-frame 3, "Beats & Lyrics", on the photograph of frames 1-2; the Live frame
+frame 3, "Lyrics & Beats", on the photograph of frames 1-2; the Live frame
 moves to 4 and leads the plain-ground frames, which keep their order.
 
     python tools/montage_105.py <photo> [lang]
@@ -22,8 +22,8 @@ OUT = ROOT / "shots" / "store-105"
 SMALL = ROOT / "shots" / "store-105-1179"
 
 FIRST = {
-    "en": mp.PANORAMA["en"][:2] + [("lyrics", "**Beats**\n& **Lyrics**")],
-    "uk": mp.PANORAMA["uk"][:2] + [("lyrics", "**Біти**\nі **Текст**")],
+    "en": mp.PANORAMA["en"][:2] + [("lyrics", "**Lyrics**\n& **Beats**")],
+    "uk": mp.PANORAMA["uk"][:2] + [("lyrics", "**Текст**\nі **Біти**")],
 }
 LIVE = {lang: mp.PANORAMA[lang][2] for lang in ("en", "uk")}
 
