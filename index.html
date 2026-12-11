@@ -253,6 +253,30 @@
   },
   {
    "@type": "Question",
+   "name": "Does Strunika show the song's lyrics?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The song page has a third tab: the words stand under the chords, each under the beat it is sung on. Tap the button there, and in about a minute the lyrics appear and stay with the song."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do the lyrics come from?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Strunika looks for the words in open lyrics databases and checks them against what is heard in the song. If no text is found anywhere, it shows what it heard itself."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many lyrics can I get?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For 3 songs free. In Pro, 120 minutes of music every month."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Does Strunika recognize chords in real time while I play?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -400,7 +424,7 @@
    "name": "Does Strunika collect my data?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No personal data. The app has no accounts, no analytics, no advertising and no third-party data-collection SDKs. Audio, your library and your edits are stored only on your iPhone. The app goes online only for YouTube, for a small service-settings file and to ask our song server for chords to a YouTube video you add; that request carries only the video's ID, with nothing that identifies you or your phone. Crash reports are collected by Apple itself, and you control them in iOS settings."
+    "text": "No personal data. The app has no accounts, no analytics, no advertising and no third-party data-collection SDKs. Audio, your library and your edits are stored on your iPhone. There is one exception, and you start it yourself: when you ask for a song's lyrics, its audio is sent to our server to be listened to and is deleted there as soon as the answer is ready. Besides that, the app goes online only for YouTube, for a small service-settings file and to ask our song server for chords to a YouTube video you add; that request carries only the video's ID. The server keeps a journal of requests (time, country, app version) with no IP address and nothing that identifies you or your phone. Crash reports are collected by Apple itself, and you control them in iOS settings."
    }
   },
   {
@@ -480,45 +504,52 @@
   </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="D A Bm G"></canvas></aside></div>
   <div class="wrap sec side-left"><div class="sec-body split">
     <div>
+      <h2>Song lyrics</h2>
+      <p class="lead" style="margin-top:16px">Lyrics and chords in one place.</p>
+    </div>
+    <figure class="shot rv" data-missing="assets/screens/en/lyrics.png"><picture><source type="image/webp" srcset="assets/screens/en/lyrics.webp"><img src="assets/screens/en/lyrics.png" width="640" height="1386" alt="The lyrics tab: the song's words under the chords, each on its beat" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
+  </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="E B C#m A"></canvas></aside></div>
+  <div class="wrap sec side-right"><div class="sec-body split">
+    <figure class="shot rv" data-missing="assets/screens/en/squares.png"><picture><source type="image/webp" srcset="assets/screens/en/squares.webp"><img src="assets/screens/en/squares.png" width="640" height="1386" alt="The beat grid: every chord of the song on its beat" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
+    <div>
       <h2>Every chord on its beat</h2>
       <p class="lead" style="margin-top:16px">AI analyses the chords and the beat, and Strunika puts every chord in its place.</p>
     </div>
-    <figure class="shot rv" data-missing="assets/screens/en/squares.png"><picture><source type="image/webp" srcset="assets/screens/en/squares.webp"><img src="assets/screens/en/squares.png" width="640" height="1386" alt="The beat grid: every chord of the song on its beat" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
   </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="Am F C G"></canvas></aside></div>
-  <div class="wrap sec side-right" id="live"><div class="sec-body split">
-    <figure class="shot rv" data-missing="App screenshot goes here: assets/screens/en/live.png"><picture><source type="image/webp" srcset="assets/screens/en/live.webp"><img src="assets/screens/en/live.png" width="640" height="1386" alt="The Live tab: chords appear on the track while you play" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
+  <div class="wrap sec side-left" id="live"><div class="sec-body split">
     <div>
       <h2>You play, Strunika writes the chords down</h2>
       <p class="lead" style="margin-top:16px">Turn on the microphone and play. The chords land on the audio track by themselves as you go.</p>
     </div>
+    <figure class="shot rv" data-missing="App screenshot goes here: assets/screens/en/live.png"><picture><source type="image/webp" srcset="assets/screens/en/live.webp"><img src="assets/screens/en/live.png" width="640" height="1386" alt="The Live tab: chords appear on the track while you play" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
   </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="G Em C D"></canvas></aside></div>
-  <div class="wrap sec side-left"><div class="sec-body split">
+  <div class="wrap sec side-right"><div class="sec-body split">
+    <figure class="shot rv" data-missing="App screenshot goes here: assets/screens/en/editor.png"><picture><source type="image/webp" srcset="assets/screens/en/editor.webp"><img src="assets/screens/en/editor.png" width="640" height="1386" alt="The chord editor: a chord dragged along the track" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
     <div>
       <h2>Fix what you hear differently</h2>
       <p class="lead" style="margin-top:16px">Drag a chord with your finger, replace it, add a new one or delete it right on the track.</p>
     </div>
-    <figure class="shot rv" data-missing="App screenshot goes here: assets/screens/en/editor.png"><picture><source type="image/webp" srcset="assets/screens/en/editor.webp"><img src="assets/screens/en/editor.png" width="640" height="1386" alt="The chord editor: a chord dragged along the track" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
   </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="F Dm Bb C"></canvas></aside></div>
-  <div class="wrap sec side-right"><div class="sec-body split">
-    <figure class="shot rv" data-missing="App screenshot goes here: assets/screens/en/tuner.png"><picture><source type="image/webp" srcset="assets/screens/en/tuner.webp"><img src="assets/screens/en/tuner.png" width="640" height="1386" alt="The tuner: the string straightens when it is in tune" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
+  <div class="wrap sec side-left"><div class="sec-body split">
     <div>
       <h2>Tune your guitar before you play</h2>
       <p class="lead" style="margin-top:16px">A handy tuner right at your fingertips. Alternative tunings.</p>
     </div>
+    <figure class="shot rv" data-missing="App screenshot goes here: assets/screens/en/tuner.png"><picture><source type="image/webp" srcset="assets/screens/en/tuner.webp"><img src="assets/screens/en/tuner.png" width="640" height="1386" alt="The tuner: the string straightens when it is in tune" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
   </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="A F#m D E"></canvas></aside></div>
-  <div class="wrap sec side-left"><div class="sec-body split">
+  <div class="wrap sec side-right"><div class="sec-body split">
+    <figure class="shot rv" data-missing="App screenshot goes here: assets/screens/en/dictionary.png"><picture><source type="image/webp" srcset="assets/screens/en/dictionary.webp"><img src="assets/screens/en/dictionary.png" width="640" height="1386" alt="The chord dictionary: every position of a chord on the neck" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
     <div>
       <h2>168 chords, each in every position</h2>
       <p class="lead" style="margin-top:16px">Open shapes and the five movable CAGED shapes for every chord. Tap to hear it.</p>
     </div>
-    <figure class="shot rv" data-missing="App screenshot goes here: assets/screens/en/dictionary.png"><picture><source type="image/webp" srcset="assets/screens/en/dictionary.webp"><img src="assets/screens/en/dictionary.png" width="640" height="1386" alt="The chord dictionary: every position of a chord on the neck" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
   </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="Am C G F"></canvas></aside></div>
-  <div class="wrap sec side-right"><div class="sec-body split">
-    <figure class="shot rv" data-missing="App screenshot goes here: assets/screens/en/setlists.png"><picture><source type="image/webp" srcset="assets/screens/en/setlists.webp"><img src="assets/screens/en/setlists.png" width="640" height="1386" alt="Setlists: songs for a gig in the right order" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
+  <div class="wrap sec side-left"><div class="sec-body split">
     <div>
       <h2>All your songs in setlists</h2>
       <p class="lead" style="margin-top:16px">Gather songs for a gig or a rehearsal in the order you will play them.</p>
     </div>
+    <figure class="shot rv" data-missing="App screenshot goes here: assets/screens/en/setlists.png"><picture><source type="image/webp" srcset="assets/screens/en/setlists.webp"><img src="assets/screens/en/setlists.png" width="640" height="1386" alt="Setlists: songs for a gig in the right order" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
   </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="G Em C D"></canvas></aside></div>
 </section>
 
@@ -532,6 +563,11 @@
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15V9M8 18V6M12 14.5V9.5M16 17V7M20 15V9"/></svg></div>
         <h3>Chords from any song</h3>
         <p>YouTube, file, iPhone music library or recording. Chords, key, tempo and beat for each one.</p>
+      </article>
+      <article class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3>Song lyrics</h3>
+        <p>Lyrics and chords in one place.</p>
       </article>
       <article class="card rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg></div>
@@ -560,13 +596,8 @@
       </article>
       <article class="card rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6-6 6 6"/><path d="M6 15l6 6 6-6"/></svg></div>
-        <h3>Transpose and capo</h3>
-        <p>Fit the key to your voice, put on a capo. The diagrams follow by themselves.</p>
-      </article>
-      <article class="card rv">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4l3 3-3 3"/><path d="M20 7H8a4 4 0 0 0-4 4v1"/><path d="M7 20l-3-3 3-3"/><path d="M4 17h12a4 4 0 0 0 4-4v-1"/></svg></div>
-        <h3>Speed and A–B loop</h3>
-        <p>Slow the song down without changing the pitch and repeat the hard passage until it sits in your fingers.</p>
+        <h3>Key, capo, speed</h3>
+        <p>Fit the key to your voice, put on a capo, slow the song down and repeat the hard passage with the A–B loop.</p>
       </article>
       <article class="card rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></div>
@@ -689,6 +720,9 @@
           <details><summary>What if a chord is detected wrong?</summary><div class="a"><p>Open the chord editor. The track works like a DAW: a tap selects a chord, a drag moves the moment it begins, and the panel replaces, deletes or adds a chord; the step is a sixteenth note and there is undo. The editor is part of Pro.</p></div></details>
           <details><summary>How do I see how to play a chord on the guitar?</summary><div class="a"><p>A fretboard diagram with fret numbers always sits beside the chord name. Tapping it opens every position of that chord: the open shapes and the five movable CAGED shapes; the chosen position is remembered for that song. Left-handed players get mirrored diagrams.</p></div></details>
           <details><summary>What is the chord conveyor?</summary><div class="a"><p>It is the ribbon at the bottom of the song screen: the waveform, the beats, and the name of each chord at the moment it changes. The ribbon rides past the playhead with the song; tapping a chord seeks to it, dragging scrubs the song silently. You always see what sounds now and what comes in a few seconds.</p></div></details>
+          <details><summary>Does Strunika show the song's lyrics?</summary><div class="a"><p>Yes. The song page has a third tab: the words stand under the chords, each under the beat it is sung on. Tap the button there, and in about a minute the lyrics appear and stay with the song.</p></div></details>
+          <details><summary>Where do the lyrics come from?</summary><div class="a"><p>Strunika looks for the words in open lyrics databases and checks them against what is heard in the song. If no text is found anywhere, it shows what it heard itself.</p></div></details>
+          <details><summary>How many lyrics can I get?</summary><div class="a"><p>For 3 songs free. In Pro, 120 minutes of music every month.</p></div></details>
         </div>
       </div>
 
@@ -737,7 +771,7 @@
       <div class="faq-group">
         <h3>Privacy and YouTube</h3>
         <div class="faq">
-          <details><summary>Does Strunika collect my data?</summary><div class="a"><p>No personal data. The app has no accounts, no analytics, no advertising and no third-party data-collection SDKs. Audio, your library and your edits are stored only on your iPhone. The app goes online only for YouTube, for a small service-settings file and to ask our song server for chords to a YouTube video you add; that request carries only the video's ID, with nothing that identifies you or your phone. Crash reports are collected by Apple itself, and you control them in iOS settings.</p></div></details>
+          <details><summary>Does Strunika collect my data?</summary><div class="a"><p>No personal data. The app has no accounts, no analytics, no advertising and no third-party data-collection SDKs. Audio, your library and your edits are stored on your iPhone. There is one exception, and you start it yourself: when you ask for a song's lyrics, its audio is sent to our server to be listened to and is deleted there as soon as the answer is ready. Besides that, the app goes online only for YouTube, for a small service-settings file and to ask our song server for chords to a YouTube video you add; that request carries only the video's ID. The server keeps a journal of requests (time, country, app version) with no IP address and nothing that identifies you or your phone. Crash reports are collected by Apple itself, and you control them in iOS settings.</p></div></details>
           <details><summary>When does Strunika use the microphone?</summary><div class="a"><p>Only while the Tuner or Live tab is on screen, or while you record a song. As soon as you switch to another tab or send the app to the background, the microphone turns off.</p></div></details>
         </div>
       </div>

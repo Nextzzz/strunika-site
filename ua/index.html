@@ -241,6 +241,30 @@
   },
   {
    "@type": "Question",
+   "name": "Чи показує Strunika текст пісні?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Так. На сторінці пісні є третя вкладка: слова стоять під акордами, кожне під долею, на якій воно звучить. Натисни «Дістати текст пісні», і за хвилину він з'явиться й залишиться з піснею."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Звідки береться текст?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Strunika шукає слова у відкритих базах текстів і звіряє їх з тим, що чути в пісні. Якщо тексту ніде немає, показує те, що почула сама."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Скільки текстів можна дістати?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Безкоштовно для 3 пісень. У Pro — 120 хвилин музики щомісяця."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Чи розпізнає Strunika акорди в реальному часі, поки я граю?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -388,7 +412,7 @@
    "name": "Чи збирає Strunika мої дані?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Персональних — ні. У застосунку немає облікових записів, аналітики, реклами та сторонніх SDK для збору даних. Аудіо, бібліотека та твої правки зберігаються лише на твоєму iPhone. В інтернет застосунок виходить тільки заради YouTube, невеликого файлу налаштувань сервісу і щоб спитати наш сервер пісень про акорди до відео з YouTube, яке ти додаєш; цей запит містить лише ідентифікатор відео і нічого, що вказувало б на тебе чи твій телефон. Звіти про збої збирає сама Apple, і ти керуєш ними в налаштуваннях iOS."
+    "text": "Персональних — ні. У застосунку немає облікових записів, аналітики, реклами та сторонніх SDK для збору даних. Аудіо, бібліотека та твої правки зберігаються на твоєму iPhone. Виняток один, і запускаєш його ти: коли просиш текст пісні, її звук надсилається на наш сервер, щоб його прослухати, і видаляється там, щойно відповідь готова. Крім цього, в інтернет застосунок виходить тільки заради YouTube, невеликого файлу налаштувань сервісу і щоб спитати наш сервер пісень про акорди до відео з YouTube, яке ти додаєш; цей запит містить лише ідентифікатор відео. Сервер веде журнал запитів (час, країна, версія застосунку) без IP-адреси й без нічого, що вказувало б на тебе чи твій телефон. Звіти про збої збирає сама Apple, і ти керуєш ними в налаштуваннях iOS."
    }
   },
   {
@@ -468,45 +492,52 @@
   </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="D A Bm G"></canvas></aside></div>
   <div class="wrap sec side-left"><div class="sec-body split">
     <div>
+      <h2>Тексти пісень</h2>
+      <p class="lead" style="margin-top:16px">Текст і акорди в одному місці.</p>
+    </div>
+    <figure class="shot rv" data-missing="assets/screens/uk/lyrics.png"><picture><source type="image/webp" srcset="../assets/screens/uk/lyrics.webp"><img src="../assets/screens/uk/lyrics.png" width="640" height="1386" alt="Вкладка тексту: слова пісні під акордами, кожне на своїй долі" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
+  </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="E B C#m A"></canvas></aside></div>
+  <div class="wrap sec side-right"><div class="sec-body split">
+    <figure class="shot rv" data-missing="assets/screens/uk/squares.png"><picture><source type="image/webp" srcset="../assets/screens/uk/squares.webp"><img src="../assets/screens/uk/squares.png" width="640" height="1386" alt="Сітка долей: кожен акорд пісні на своїй долі" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
+    <div>
       <h2>Кожен акорд на своїй долі</h2>
       <p class="lead" style="margin-top:16px">ШІ аналізує акорди й біт, а Strunika розставляє кожен акорд на його місце.</p>
     </div>
-    <figure class="shot rv" data-missing="assets/screens/uk/squares.png"><picture><source type="image/webp" srcset="../assets/screens/uk/squares.webp"><img src="../assets/screens/uk/squares.png" width="640" height="1386" alt="Сітка долей: кожен акорд пісні на своїй долі" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
   </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="Am F C G"></canvas></aside></div>
-  <div class="wrap sec side-right" id="live"><div class="sec-body split">
-    <figure class="shot rv" data-missing="Сюди стане скрін застосунку: assets/screens/uk/live.png"><picture><source type="image/webp" srcset="../assets/screens/uk/live.webp"><img src="../assets/screens/uk/live.png" width="640" height="1386" alt="Вкладка «Наживо»: акорди з'являються на доріжці, поки ти граєш" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
+  <div class="wrap sec side-left" id="live"><div class="sec-body split">
     <div>
       <h2>Грай, а Strunika підпише акорди</h2>
       <p class="lead" style="margin-top:16px">Увімкни мікрофон і грай. Акорди лягають на звукову доріжку самі, поки ти граєш.</p>
     </div>
+    <figure class="shot rv" data-missing="Сюди стане скрін застосунку: assets/screens/uk/live.png"><picture><source type="image/webp" srcset="../assets/screens/uk/live.webp"><img src="../assets/screens/uk/live.png" width="640" height="1386" alt="Вкладка «Наживо»: акорди з'являються на доріжці, поки ти граєш" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
   </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="G Em C D"></canvas></aside></div>
-  <div class="wrap sec side-left"><div class="sec-body split">
+  <div class="wrap sec side-right"><div class="sec-body split">
+    <figure class="shot rv" data-missing="Сюди стане скрін застосунку: assets/screens/uk/editor.png"><picture><source type="image/webp" srcset="../assets/screens/uk/editor.webp"><img src="../assets/screens/uk/editor.png" width="640" height="1386" alt="Редактор акордів: акорд пересувається по доріжці" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
     <div>
       <h2>Поправ те, що чуєш інакше</h2>
       <p class="lead" style="margin-top:16px">Перетягуй акорд пальцем, заміняй, додавай новий або видаляй прямо на доріжці.</p>
     </div>
-    <figure class="shot rv" data-missing="Сюди стане скрін застосунку: assets/screens/uk/editor.png"><picture><source type="image/webp" srcset="../assets/screens/uk/editor.webp"><img src="../assets/screens/uk/editor.png" width="640" height="1386" alt="Редактор акордів: акорд пересувається по доріжці" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
   </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="F Dm Bb C"></canvas></aside></div>
-  <div class="wrap sec side-right"><div class="sec-body split">
-    <figure class="shot rv" data-missing="Сюди стане скрін застосунку: assets/screens/uk/tuner.png"><picture><source type="image/webp" srcset="../assets/screens/uk/tuner.webp"><img src="../assets/screens/uk/tuner.png" width="640" height="1386" alt="Тюнер: струна вирівнюється, коли стрій точний" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
+  <div class="wrap sec side-left"><div class="sec-body split">
     <div>
       <h2>Налаштуй гітару перед грою</h2>
       <p class="lead" style="margin-top:16px">Зручний тюнер під рукою. Альтернативні строї.</p>
     </div>
+    <figure class="shot rv" data-missing="Сюди стане скрін застосунку: assets/screens/uk/tuner.png"><picture><source type="image/webp" srcset="../assets/screens/uk/tuner.webp"><img src="../assets/screens/uk/tuner.png" width="640" height="1386" alt="Тюнер: струна вирівнюється, коли стрій точний" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
   </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="A F#m D E"></canvas></aside></div>
-  <div class="wrap sec side-left"><div class="sec-body split">
+  <div class="wrap sec side-right"><div class="sec-body split">
+    <figure class="shot rv" data-missing="Сюди стане скрін застосунку: assets/screens/uk/dictionary.png"><picture><source type="image/webp" srcset="../assets/screens/uk/dictionary.webp"><img src="../assets/screens/uk/dictionary.png" width="640" height="1386" alt="Словник акордів: усі позиції акорду на грифі" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
     <div>
       <h2>168 акордів, кожен у всіх позиціях</h2>
       <p class="lead" style="margin-top:16px">Відкриті форми і п'ять рухомих CAGED-форм для кожного акорду. Торкнись, щоб послухати.</p>
     </div>
-    <figure class="shot rv" data-missing="Сюди стане скрін застосунку: assets/screens/uk/dictionary.png"><picture><source type="image/webp" srcset="../assets/screens/uk/dictionary.webp"><img src="../assets/screens/uk/dictionary.png" width="640" height="1386" alt="Словник акордів: усі позиції акорду на грифі" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
   </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="Am C G F"></canvas></aside></div>
-  <div class="wrap sec side-right"><div class="sec-body split">
-    <figure class="shot rv" data-missing="Сюди стане скрін застосунку: assets/screens/uk/setlists.png"><picture><source type="image/webp" srcset="../assets/screens/uk/setlists.webp"><img src="../assets/screens/uk/setlists.png" width="640" height="1386" alt="Сетлісти: пісні для виступу в потрібному порядку" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
+  <div class="wrap sec side-left"><div class="sec-body split">
     <div>
       <h2>Всі твої пісні в сетлістах</h2>
       <p class="lead" style="margin-top:16px">Збери пісні для виступу чи репетиції в тому порядку, як гратимеш.</p>
     </div>
+    <figure class="shot rv" data-missing="Сюди стане скрін застосунку: assets/screens/uk/setlists.png"><picture><source type="image/webp" srcset="../assets/screens/uk/setlists.webp"><img src="../assets/screens/uk/setlists.png" width="640" height="1386" alt="Сетлісти: пісні для виступу в потрібному порядку" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('missing')"></picture></figure>
   </div><aside class="sec-anim" aria-hidden="true"><canvas data-chords="G Em C D"></canvas></aside></div>
 </section>
 
@@ -520,6 +551,11 @@
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15V9M8 18V6M12 14.5V9.5M16 17V7M20 15V9"/></svg></div>
         <h3>Акорди з будь-якої пісні</h3>
         <p>YouTube, файл, медіатека iPhone або запис. Акорди, тональність, темп і біт для кожної.</p>
+      </article>
+      <article class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3>Тексти пісень</h3>
+        <p>Текст і акорди в одному місці.</p>
       </article>
       <article class="card rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg></div>
@@ -548,13 +584,8 @@
       </article>
       <article class="card rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6-6 6 6"/><path d="M6 15l6 6 6-6"/></svg></div>
-        <h3>Транспонування і капо</h3>
-        <p>Підбери тональність під голос, постав капо. Діаграми перерахуються самі.</p>
-      </article>
-      <article class="card rv">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4l3 3-3 3"/><path d="M20 7H8a4 4 0 0 0-4 4v1"/><path d="M7 20l-3-3 3-3"/><path d="M4 17h12a4 4 0 0 0 4-4v-1"/></svg></div>
-        <h3>Швидкість і петля A–B</h3>
-        <p>Уповільни пісню без зміни тону і повторюй складний фрагмент, доки не ляже в пальці.</p>
+        <h3>Тон, капо, швидкість</h3>
+        <p>Підбери тональність під голос, постав капо, уповільни пісню й повторюй складне місце петлею A–B.</p>
       </article>
       <article class="card rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></div>
@@ -677,6 +708,9 @@
           <details><summary>Що робити, якщо акорд визначено неправильно?</summary><div class="a"><p>Відкрити редактор акордів. Доріжка працює як у DAW: дотик вибирає акорд, перетягування переносить момент його початку, у панелі можна замінити акорд, видалити чи додати новий; крок — шістнадцята нота, є відміна дій. Редактор входить у Pro.</p></div></details>
           <details><summary>Як дізнатися, як брати акорд на гітарі?</summary><div class="a"><p>Поруч із назвою акорду завжди є діаграма грифа з ладами. Дотик до неї відкриває всі позиції цього акорду: відкриті форми і п'ять рухомих CAGED-форм; вибрана позиція запам'ятовується для цієї пісні. Для лівшів є дзеркальні діаграми.</p></div></details>
           <details><summary>Що таке конвеєр акордів?</summary><div class="a"><p>Це стрічка внизу екрана пісні: хвиля звуку, долі, і над кожним моментом зміни акорду — його назва. Стрічка їде повз плейхед разом із піснею; дотик до акорду перемотує до нього, перетягування гортає пісню беззвучно. Так видно, що звучить зараз і що буде за кілька секунд.</p></div></details>
+          <details><summary>Чи показує Strunika текст пісні?</summary><div class="a"><p>Так. На сторінці пісні є третя вкладка: слова стоять під акордами, кожне під долею, на якій воно звучить. Натисни «Дістати текст пісні», і за хвилину він з'явиться й залишиться з піснею.</p></div></details>
+          <details><summary>Звідки береться текст?</summary><div class="a"><p>Strunika шукає слова у відкритих базах текстів і звіряє їх з тим, що чути в пісні. Якщо тексту ніде немає, показує те, що почула сама.</p></div></details>
+          <details><summary>Скільки текстів можна дістати?</summary><div class="a"><p>Безкоштовно для 3 пісень. У Pro — 120 хвилин музики щомісяця.</p></div></details>
         </div>
       </div>
 
@@ -725,7 +759,7 @@
       <div class="faq-group">
         <h3>Приватність і YouTube</h3>
         <div class="faq">
-          <details><summary>Чи збирає Strunika мої дані?</summary><div class="a"><p>Персональних — ні. У застосунку немає облікових записів, аналітики, реклами та сторонніх SDK для збору даних. Аудіо, бібліотека та твої правки зберігаються лише на твоєму iPhone. В інтернет застосунок виходить тільки заради YouTube, невеликого файлу налаштувань сервісу і щоб спитати наш сервер пісень про акорди до відео з YouTube, яке ти додаєш; цей запит містить лише ідентифікатор відео і нічого, що вказувало б на тебе чи твій телефон. Звіти про збої збирає сама Apple, і ти керуєш ними в налаштуваннях iOS.</p></div></details>
+          <details><summary>Чи збирає Strunika мої дані?</summary><div class="a"><p>Персональних — ні. У застосунку немає облікових записів, аналітики, реклами та сторонніх SDK для збору даних. Аудіо, бібліотека та твої правки зберігаються на твоєму iPhone. Виняток один, і запускаєш його ти: коли просиш текст пісні, її звук надсилається на наш сервер, щоб його прослухати, і видаляється там, щойно відповідь готова. Крім цього, в інтернет застосунок виходить тільки заради YouTube, невеликого файлу налаштувань сервісу і щоб спитати наш сервер пісень про акорди до відео з YouTube, яке ти додаєш; цей запит містить лише ідентифікатор відео. Сервер веде журнал запитів (час, країна, версія застосунку) без IP-адреси й без нічого, що вказувало б на тебе чи твій телефон. Звіти про збої збирає сама Apple, і ти керуєш ними в налаштуваннях iOS.</p></div></details>
           <details><summary>Коли Strunika використовує мікрофон?</summary><div class="a"><p>Лише коли на екрані вкладка «Тюнер» або «Наживо», або під час запису пісні. Щойно ти переходиш на іншу вкладку або згортаєш застосунок, мікрофон вимикається.</p></div></details>
         </div>
       </div>
