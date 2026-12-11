@@ -1,5 +1,5 @@
 """Store frames for 1.0.5 (user, 2026-12-08): the song as its words is the new
-frame 3, "Beats & Lyrics", on the photograph of frames 1-2; the Live frame
+frame 3, "Lyrics & Beats", on the photograph of frames 1-2; the Live frame
 moves to 4 and leads the plain-ground frames, which keep their order.
 
     python tools/montage_105.py <photo> [lang]
@@ -22,8 +22,8 @@ OUT = ROOT / "shots" / "store-105"
 SMALL = ROOT / "shots" / "store-105-1179"
 
 FIRST = {
-    "en": mp.PANORAMA["en"][:2] + [("lyrics", "**Beats**\n& **Lyrics**")],
-    "uk": mp.PANORAMA["uk"][:2] + [("lyrics", "**Біти**\nі **Текст**")],
+    "en": mp.PANORAMA["en"][:2] + [("lyrics", "**Lyrics**\n& **Beats**")],
+    "uk": mp.PANORAMA["uk"][:2] + [("lyrics", "**Текст**\nі **Біти**")],
 }
 LIVE = {lang: mp.PANORAMA[lang][2] for lang in ("en", "uk")}
 
@@ -33,7 +33,8 @@ def rest(lang):
     is tilted, as it was), then tilted and whole in turn."""
     # "Beats" is frame 3's word now: the squares frame is named for what it is (owner, 2026-12-09).
     grid = {"en": "**Chord**\ngrid", "uk": "Сітка\n**акордів**"}[lang]
-    items = [LIVE[lang]] + [(n, grid if n == "squares" else h) for n, h in mr.FRAMES[lang]]
+    items = [LIVE[lang]] + [(n, grid if n == "squares" else h) for n, h in mr.FRAMES[lang]
+                              if n != "setlists"]   # ten frames is the store's limit: the setlists one goes (owner, 2026-12-11)
     n = len(items)
     ms.CW = n * W
     ms.BEZEL = mp.BEZEL
