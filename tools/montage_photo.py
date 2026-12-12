@@ -135,6 +135,7 @@ CUT_SCALE = 0.80                             # screen 80 % of the frame's width
 CAPTION_GAP = 85                             # last baseline to the phone's top, every frame
 TILT = {"library": 6, "live": -6}            # frames 1 and 3: tilted and cut
 TILT_SCALE = 0.90                            # their screens 90 % of the frame width: turned, they still fit across
+SIZE = {}                                    # a frame whose caption is a long word and cannot be 220: name -> size (store set of 1.0.5)
 BEZEL = 10                                   # the black frame round the screen almost gone (user, 2026-12-02)
 SPILL = 600                                  # canvas past frame 3, for the phone that reaches into frame 4
 SHIFT = {"live": 0}                         # the Live phone moved right, over the seam into frame 4
@@ -285,7 +286,7 @@ def panorama(photo, lang):
         # Measured first: the phone stands under where the caption would be
         # at CAPTION_TOP; the caption is then drawn centred in the room above
         # the phone (see below).
-        baseline = caption(canvas, i * W, head, 220, "center", y=CAPTION_TOP, draw=False)
+        baseline = caption(canvas, i * W, head, SIZE.get(name, 220), "center", y=CAPTION_TOP, draw=False)
         # The phone's highest point stands the same distance under the
         # caption on every frame (user, 2026-12-02).
         body_top = baseline + CAPTION_GAP
@@ -322,7 +323,7 @@ def panorama(photo, lang):
         bezel_px = max(4, int(ms.BEZEL * scale / 0.77))
         phone_top_mid = body_top + (sw / 2 + bezel_px) * math.sin(a)
         block = INK_BOTTOM - CAPTION_TOP                   # ink top to the lowest tail
-        caption(canvas, i * W, head, 220, "center", y=(phone_top_mid - block) / 2)
+        caption(canvas, i * W, head, SIZE.get(name, 220), "center", y=(phone_top_mid - block) / 2)
     c = canvas.convert("RGB")
     return [c.crop((i * W, 0, (i + 1) * W, H)) for i in range(3)]
 
