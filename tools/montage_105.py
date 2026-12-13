@@ -24,15 +24,29 @@ SMALL = ROOT / "shots" / "store-105-1179"
 FIRST = {
     "en": mp.PANORAMA["en"][:2] + [("lyrics", "**Lyrics**\nrecognition")],
     "uk": mp.PANORAMA["uk"][:2] + [("lyrics", "Розпізнавання\n**тексту**")],
+    # Russian captions over the English interface (owner, 2026-12-13): the app has no
+    # Russian, the store page has. The captures are the English ones, copied (main).
+    "ru": [("library", "**YouTube**\nили твоя\n**музыка**"), ("song", "**Аккорды** к\n**песням**"), ("lyrics", "Распознавание\n**текста**")],
 }
 LIVE = {lang: mp.PANORAMA[lang][2] for lang in ("en", "uk")}
+LIVE["ru"] = ("live", "Аккорды\n**вживую**")
+mr.FRAMES["ru"] = [
+    ("sheet", "**Тон**, капо,\n**темп**"),
+    ("editor", "**Редактор**\nаккордов"),
+    ("squares", "**Такты**\nи **доли**"),
+    ("pdf_lyrics", "**Экспорт**\n**друзьям**"),
+    ("setlists", "Твои\n**сетлисты**"),
+    ("tuner", "**Тюнер**\nпод рукой"),
+    ("dictionary", "**168**\nаккордов"),
+]
+mp.RELABEL["ru"] = mp.RELABEL["en"]
 
 
 def rest(lang):
     """montage_rest.frames with the Live frame in front: whole first (frame 3
     is tilted, as it was), then tilted and whole in turn."""
     # "Beats" is frame 3's word now: the squares frame is named for what it is (owner, 2026-12-09).
-    grid = {"en": "**Chord**\ngrid", "uk": "Сітка\n**акордів**"}[lang]
+    grid = {"en": "**Chord**\ngrid", "uk": "Сітка\n**акордів**", "ru": "Сетка\n**аккордов**"}[lang]
     items = [LIVE[lang]] + [(n, grid if n == "squares" else h) for n, h in mr.FRAMES[lang]
                               if n != "setlists"]   # ten frames is the store's limit: the setlists one goes (owner, 2026-12-11)
     n = len(items)
@@ -56,10 +70,13 @@ def rest(lang):
 def main(argv):
     photo = argv[0]
     mr.THEME = mr.THEMES["dark"]
-    for lang in ("en", "uk"):
+    for lang in ("en", "uk", "ru"):
         if len(argv) > 1 and argv[1] != lang: continue
+        if lang == "ru":
+            import shutil
+            shutil.copytree(SRC / "en", SRC / "ru", dirs_exist_ok=True)
         mp.PANORAMA[lang] = FIRST[lang]
-        mp.SIZE["lyrics"] = {"en": 210, "uk": 160}[lang]   # "recognition" / "Розпізнавання" is wider than the frame at 220
+        mp.SIZE["lyrics"] = {"en": 210, "uk": 160, "ru": 155}[lang]   # "recognition" / "Розпізнавання" is wider than the frame at 220
         mp.TILT["lyrics"] = -6                   # frame 3 as it was in 1.0.4: tilted and cut (owner, 2026-12-09)
         mp.HAZE = 0.6                              # frames 1-3: the photograph darker behind the words
         first = list(zip(("library", "song", "lyrics"), mp.panorama(photo, lang)))
