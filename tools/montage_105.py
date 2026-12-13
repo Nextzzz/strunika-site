@@ -39,6 +39,10 @@ def rest(lang):
     ms.CW = n * W
     ms.BEZEL = mp.BEZEL
     canvas = mr.ground(n)
+    # The part of frame 3's phone that reaches over the seam lies on frame 4, as it did
+    # in the 1.0.4 set (montage_rest.frames): without it the phone ended at the frame's edge.
+    if mp.LAST_SPILL is not None:
+        canvas.alpha_composite(mp.LAST_SPILL.convert("RGBA"), (0, 0))
     for i, (name, head) in enumerate(items):
         shot = Image.open(SRC / lang / f"{name}.png").convert("RGB")
         if name == "editor":
