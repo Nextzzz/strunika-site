@@ -51,10 +51,11 @@ def fly(img, p0, p1, lift, at, r, patch=None, fill=None, outline=None):
               outline=(outline + (255,)) if outline else None, width=int(1.2 * S) if outline else 0)
     return Image.alpha_composite(img, over.resize((w, h), Image.LANCZOS)).convert("RGB")
 
-R = "D:/Temp/strunika/ui/raw/"
-for lang in ("uk", "en"):
-    a = Image.open(R + lang + "/lyrics.png")
-    # words view (Drive By at 1:56, 1.0.5 layout of 2026-12-09): from above the third square of the row to above the fourth.
-    # The squares frame has no ball (owner, 2026-12-09).
-    fly(a, (331, 543), (455, 543), 12, 0.78, 7.5, fill=((422, 531, 450, 553), a.getpixel((60, 543)))).save(R + lang + "/lyrics_ball.png")
-Image.open(R + "en/lyrics_ball.png").crop((0, 400, 538, 700)).resize((1076, 600), Image.LANCZOS).save("D:/Temp/strunika/ui/trail_check.jpg", quality=90)
+if __name__ == "__main__":
+    R = "D:/Temp/strunika/ui/raw/"
+    for lang in ("uk", "en"):
+        a = Image.open(R + lang + "/lyrics.png")
+        # words view (Drive By at 1:56, 1.0.5 layout of 2026-12-09): from above the third square of the row to above the fourth.
+        # The squares frame has no ball (owner, 2026-12-09).
+        fly(a, (331, 543), (455, 543), 12, 0.78, 7.5, fill=((422, 531, 450, 553), a.getpixel((60, 543)))).save(R + lang + "/lyrics_ball.png")
+    Image.open(R + "en/lyrics_ball.png").crop((0, 400, 538, 700)).resize((1076, 600), Image.LANCZOS).save("D:/Temp/strunika/ui/trail_check.jpg", quality=90)
