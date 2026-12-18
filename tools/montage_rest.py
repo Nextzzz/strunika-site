@@ -10,7 +10,7 @@ straight on the next.
 Writes shots/store-photo/<lang>/04_*.png ... 10_*.png and _preview_rest.png.
 """
 import sys, math, pathlib
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import montage_scene as ms
@@ -27,6 +27,10 @@ THEMES = {
                  ink=(22, 17, 11), accent=(122, 63, 20), shade=(90, 60, 20, 80)),
     "dark": dict(top=(40, 28, 19), bottom=(24, 17, 12), shape=(92, 66, 32),
                  ink=(250, 234, 198), accent=(255, 204, 104), shade=(0, 0, 0, 200)),
+    # 1.0.6's glass (owner, 2026-12-18: "the colours changed a little"): the app's own ground,
+    # near-black ink with a warm amber light and a faint olive one, the circles become soft glows.
+    "glass": dict(top=(30, 23, 14), bottom=(17, 13, 8), shape=(120, 84, 36), shape2=(44, 54, 42),
+                  ink=(250, 234, 198), accent=(255, 204, 104), shade=(0, 0, 0, 200), glow=True),
 }
 THEME = THEMES["dark"]                       # the user's choice, 2026-12-02
 REST_TILT_SCALE, REST_WHOLE_SCALE = 0.90, 1.0      # as frames 1-3 (user, 2026-12-02: their phones, Chordify only for the ground)
@@ -77,6 +81,8 @@ def ground(n):
     top = Image.new("RGB", (n * W, H), t["top"])
     mask = Image.linear_gradient("L").resize((n * W, H)).point(lambda v: 255 - v)
     img = Image.composite(top, img, mask).convert("RGBA")
+    if t.get("glow"):
+        return glows(img, n)
     d = ImageDraw.Draw(img)
     # A wave of circles: on every seam one, in the middle and low in turn,
     # big and smaller in turn, and a small one in the far top corners. Half
@@ -93,6 +99,25 @@ def ground(n):
             d.ellipse([x - 190, -150, x + 190, 230], fill=t["shape"])
         d.ellipse([x - r, y - r, x + r, y + r], fill=t["shape"])
     return img
+
+
+def glows(img, n):
+    """The circles' places, lit instead of drawn: blurred discs at an eighth of the size (a blur
+    of hundreds of pixels on the whole strip would take minutes), amber on the high seams,
+    olive on the low ones, added over the ground."""
+    t, q = THEME, 8
+    lay = Image.new("RGB", (n * W // q, H // q), (0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    for k in range(n + 1):
+        x = k * W / q
+        if k % 2:
+            r, y, c = 560 / q, 1450 / q, t["shape"]
+        else:
+            r, y, c = 470 / q, 2520 / q, t["shape2"]
+            d.ellipse([x - 24, -19, x + 24, 29], fill=tuple(v // 2 for v in t["shape"]))
+        d.ellipse([x - r, y - r, x + r, y + r], fill=tuple(v - b for v, b in zip(c, t["bottom"])))
+    lay = lay.filter(ImageFilter.GaussianBlur(220 / q)).resize((n * W, H), Image.BICUBIC)
+    return ImageChops.add(img.convert("RGB"), lay).convert("RGBA")
 
 
 def place(canvas, x0, shot, head, angle):

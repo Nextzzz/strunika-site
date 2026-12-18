@@ -106,7 +106,7 @@ def compose(src, lang, name, rect):
     canvas = img.resize((W, H), Image.LANCZOS)
     if name in ("song", "squares"):
         canvas = play_button(canvas)
-    if name == "song" and rect is not None:
+    if name in ("song", "sheet") and rect is not None:     # the sheet too (owner, 2026-12-18)
         canvas = youtube_button(canvas, rect)
     if name == "lyrics":
         canvas = ball_in_flight(canvas)
